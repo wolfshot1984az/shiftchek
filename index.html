@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>شیفت‌چک (ShiftCheck)</title>
+<meta name="claude:search" content="دموی تعاملی فارسی تحویل شیفت پرستاری: کاردکس و MAR زنده، دستور پزشک با اعلان به پرستار مسئول، شمارش معکوس خطوط و پانسمان، علائم حیاتی و جذب و دفع، حالت آموزشی. مشابه داشبورد ایمنی بیمار.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f5;--card:#fff;--tx:#0f2a33;--mu:#5b7580;--bd:#d5e0e5;--pri:#0f766e;--pl:#ccfbf1;--r:#b91c1c;--rl:#fee2e2;--a:#92400e;--al:#fef3c7;--g:#166534;--gl:#dcfce7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1a20;--card:#12272f;--tx:#e6f1f4;--mu:#93aab3;--bd:#27424c;--pri:#2dd4bf;--pl:#134e4a;--r:#fca5a5;--rl:#4c1d1d;--a:#fcd34d;--al:#4a3510;--g:#86efac;--gl:#14391f}}
+*{box-sizing:border-box}html{height:100%}body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.top{background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.logo{font-weight:800;font-size:18px;color:var(--pri)}
+select,input[type=text],.btn{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:5px 9px}
+.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}.btn.d{border-color:var(--r);color:var(--r)}.btn.sm{padding:2px 8px;font-size:12px}
+.roles{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.roles button{border:0;background:none;padding:6px 11px}.roles .on{background:var(--pri);color:#fff}
+.bdg{background:var(--r);color:#fff;border-radius:99px;padding:0 6px;font-size:11px;margin-inline-start:4px}
+.ban{background:var(--al);color:var(--a);text-align:center;padding:6px;font-size:12px;font-weight:600}
+.wrap{display:grid;grid-template-columns:1fr 320px;gap:12px;padding:12px;max-width:1400px;margin:auto}@media(max-width:950px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px;margin-bottom:12px}
+.beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px;align-items:start}.beds .card{margin:0}
+h3{margin:0 0 6px;font-size:15px}.chip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11px;font-weight:600;margin:1px 0 1px 4px}
+.c-r{background:var(--rl);color:var(--r)}.c-a{background:var(--al);color:var(--a)}.c-g{background:var(--gl);color:var(--g)}.c-t{background:var(--pl);color:var(--pri)}
+.al{background:var(--r);color:#fff;border-radius:8px;padding:5px 9px;font-weight:800;margin:6px 0}.sub{font-size:12px;color:var(--mu)}
+details{border-top:1px solid var(--bd);margin-top:6px;padding-top:4px}summary{cursor:pointer;font-weight:700;padding:3px 0}
+.med{border-top:1px dashed var(--bd);padding:6px 0}.mh{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.iss{color:var(--r);font-size:12px}.acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.ln{display:flex;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed var(--bd);font-size:13px}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin:5px 0}.vg input{width:100%}.vg div{background:var(--bg);border-radius:8px;padding:4px 6px;font-size:12px}.vg .w{outline:1.5px solid var(--r);color:var(--r)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.kpi b{font-size:24px;color:var(--pri);display:block}
+.bar{height:9px;background:var(--bg);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.log{max-height:340px;overflow:auto;font-size:12px}.log div{padding:4px 0;border-bottom:1px solid var(--bd)}.log time{color:var(--mu);margin-inline-end:6px}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9;padding:12px}.md{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+.md label{display:block;margin:9px 0 3px;font-weight:600;font-size:13px}.md select,.md input[type=text]{width:100%}
+.pills{display:flex;gap:5px;flex-wrap:wrap}.pills label{margin:0;font-weight:400}.pills input{display:none}.pills span{display:block;border:1px solid var(--bd);border-radius:99px;padding:3px 10px;cursor:pointer}.pills input:checked+span{background:var(--pri);color:#fff;border-color:var(--pri)}
+.warn{background:var(--rl);color:var(--r);border-radius:8px;padding:8px;font-size:13px;margin:8px 0}.ck{display:flex;gap:6px;align-items:center;margin:3px 0;font-size:13px}
+.tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px}.tr.f{background:var(--al)}
+#toast{position:fixed;top:10px;left:10px;z-index:20;display:flex;flex-direction:column;gap:6px}#toast div{background:var(--pri);color:#fff;padding:9px 14px;border-radius:10px;box-shadow:0 4px 14px #0004}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const M=(n,kd,od,rt,ty,at,x={})=>({n,kd,od,rt,ty,at,st:'',hr:0,hold:0,lasa:'',why:'',...x});
+const base=()=>[
+{id:'۱۰۲',nm:'بیمار P-4102',age:68,wt:72,dx:'نارسایی قلبی',dr:'دکتر الف',al:'پنی‌سیلین',diet:'کم‌نمک',fall:1,br:15,iso:'',code:'کامل',
+ m:[M('فوروزماید','۴۰ mg','۴۰ mg','IV','STAT',-20),M('هپارین','۵۰۰۰ واحد','۵۰۰۰ واحد','SC','روتین',30,{hr:1}),M('سفتریاکسون','۱ g','۱ g','IV','روتین',90,{lasa:'LASA: سفوتاکسیم'}),M('پاراستامول','۱ g','۱ g','PO','PRN',999)],
+ ln:[['کانولا IV','ساعد چپ ۲۰G · بدون فلبیت',240],['ست سرم','نرمال‌سالین ۸۰ml/h · ۴۰۰ml باقی',200],['فولی','۱۶Fr · تعویض ۵ روز پیش',600]],
+ v:{sys:150,dia:90,hr:96,rr:20,t:36.8,spo2:93,gcs:15,pain:3,bs:130},io:{i:900,o:700},labs:['K+ ساعت ۱۶ (در انتظار)','مشاوره قلب'],cl:[0,0,0]},
+{id:'۱۰۵',nm:'بیمار P-3105',age:54,wt:85,dx:'دیابت + سلولیت ساق',dr:'دکتر ب',al:'سولفونامید',diet:'دیابتی',fall:0,br:18,iso:'تماسی',code:'کامل',
+ m:[M('انسولین رگولار','۱۰ واحد','۸ واحد','SC','روتین',15,{hr:1}),M('پتاسیم (KCl)','۲۰ mEq','—','IV','روتین',45,{hr:1,hold:1}),M('سفازولین','۱ g','۱ g','IV','روتین',-45,{lasa:'LASA: سفوروکسیم'})],
+ ln:[['کانولا IV','دست راست ۱۸G · قرمزی خفیف',-60],['میکروست','سرم ۵٪ دکستروز',120],['پانسمان','ساق چپ · ترشح سروزی',150]],
+ v:{sys:128,dia:80,hr:88,rr:18,t:37.9,spo2:96,gcs:15,pain:5,bs:268},io:{i:1200,o:900},labs:['کشت زخم (در انتظار)'],cl:[0,0,0]},
+{id:'۱۰۸',nm:'بیمار P-6108',age:79,wt:60,dx:'پنومونی',dr:'دکتر ج',al:'',diet:'NPO',fall:1,br:12,iso:'قطره‌ای',code:'DNR',
+ m:[M('آسپرین','۸۰ mg','۸۰ mg','PO','روتین',20),M('آزیترومایسین','۵۰۰ mg','۵۰۰ mg','IV','روتین',60),M('پنتوپرازول','۴۰ mg','۴۰ mg','IV','روتین',-10),M('سالبوتامول','۲ پاف','۲ پاف','Inh','PRN',999)],
+ ln:[['CVC ژوگولار','تریپل‌لومن · بدون ترشح',1500],['NGT','۱۴Fr · خروجی ۱۰۰ml',300],['میکروست','نرمال‌سالین',-30]],
+ v:{sys:100,dia:60,hr:112,rr:26,t:38.4,spo2:90,gcs:14,pain:2,bs:110},io:{i:600,o:1100},labs:['ABG (در انتظار)','کشت خلط'],cl:[0,0,0]}];
+const init=()=>base().map(b=>({ip:{sev:'',cont:'',rb:0},rc:[0,0,0],lock:0,nt:b.id==='۱۰۸'?[{b:'۱۰۵',sh:'شب',t:'۰۲:۱۰',w:'پرستار ث',x:'قند خون ۲۶۸ ثبت و انسولین اجرا شد',ab:1}]:[],...b}));
+const S={n:0,view:'main',dual:1,exc:0,sb:0,nm:[],fix:null,ver:null,rec:'ویزیت فوری بیمار',shift:'صبح',role:'doc',beds:init(),sim:0,log:[],ord:[],open:{},acc:{},guard:null,why:null,modal:0,tr:null,tt:null,N:'پرستار الف (مسئول بخش)'};
+const fa=n=>(+n).toLocaleString('fa-IR'),tm=()=>new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+const RN={doc:'پزشک',cur:'پرستار جاری',nxt:'شیفت بعد',sup:'سوپروایزر / آموزش',adm:'ادمین'};
+const lg=(w,x)=>S.log.unshift({id:++S.n,t:tm(),w,x}),ch=(t,c)=>`<span class="chip c-${c}">${t}</span>`;
+const CH=['تحویل بیمار با سطح هوشیاری کامل','تغییر پوزیشن ۲ ساعته انجام شد','آموزش مصرف دارو به بیمار داده شد','پانسمان خشک و تمیز است','علائم حیاتی پایدار'];
+const note=(bi,x,ab)=>{const b=S.beds[bi];b.nt.push({b:b.id,sh:S.shift,t:tm(),w:'پرستار جاری',x,ab:ab?1:0,add:b.lock?1:0})};
+const notation=s=>{s=(s||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));if(/(^|[^\d])\.\d/.test(s))return'صفر ابتدایی ننوشته‌اید (مثلاً .5 ← 0.5)';if(/\d\.0(?!\d)/.test(s))return'صفر انتهایی خطرناک است (5.0 ← 5)';if(/\bU\b/.test(s))return'«U» را به‌صورت «واحد» بنویسید';return''};
+const nws=v=>{const p=[v.rr<=8?3:v.rr<=11?1:v.rr<=20?0:v.rr<=24?2:3,v.spo2<=91?3:v.spo2<=93?2:v.spo2<=95?1:0,v.sys<=90?3:v.sys<=100?2:v.sys<=110?1:v.sys<=219?0:3,v.hr<=40?3:v.hr<=50?1:v.hr<=90?0:v.hr<=110?1:v.hr<=130?2:3,v.gcs<15?3:0,v.t<=35?3:v.t<=36?1:v.t<=38?0:v.t<=39?1:2];return{s:p.reduce((a,b)=>a+b,0),m3:p.includes(3)}};
+const tier=r=>r.s>=7?['اورژانسی — فراخوان تیم پاسخ سریع','r']:r.s>=5||r.m3?['فوری — بازبینی فوری پزشک','r']:r.s>=1?['کم — پایش مکرر‌تر','a']:['روتین — پایش معمول','g'];
+const nw=b=>{const r=nws(b.v);return ch('NEWS2 '+fa(r.s),tier(r)[1])};
+const newsBox=(b,bi)=>{const r=nws(b.v),t=tier(r);return `<div>${ch('NEWS2 '+fa(r.s),t[1])} ${t[0]} <span class="sub">(شبیه‌سازی؛ بدون اکسیژن کمکی)</span> ${S.role==='cur'?`<button class="btn sm" data-a="sbar" data-b="${bi}">SBAR</button>`:''}</div>`};
+function ipass(b,bi){const A=[...S.ord.filter(o=>o.b===bi&&!o.ack).map(o=>o.msg),...b.m.filter(m=>m.ty!=='PRN'&&!m.st&&m.at<S.sim).map(m=>'اجرای '+m.n),...b.ln.filter(l=>l[2]-S.sim<=480).map(l=>'تعویض '+l[0])];
+return `<div class="card" style="margin:6px 0"><b>I-PASS</b><div>I: <select data-a="sev" data-b="${bi}">${['','وضعیت پایدار','ناپایدار','در معرض بدتر شدن'].map(x=>`<option ${b.ip.sev===x?'selected':''}>${x}</option>`).join('')}</select> ${nw(b)}</div>
+<div class="sub">P: ${fa(b.age)} ساله، ${b.dx}، حساسیت: ${b.al||'ندارد'}، ${b.diet}، کد ${b.code}</div><div class="sub">A: ${A.join('، ')||'موردی نیست'}</div>
+<div>S: <input type="text" data-a="cont" data-b="${bi}" value="${b.ip.cont}" placeholder="پلن B: اگر بدتر شد..." style="width:100%"></div>
+<label class="ck"><input type="checkbox" data-a="rb" data-b="${bi}" ${b.ip.rb?'checked':''}> S: read-back / خلاصه‌گویی توسط پرستار ورودی انجام شد</label></div>`}
+function noteUI(b,i){const cu=S.role==='cur',L=b.nt.map((l,j)=>({l,j})).filter(z=>!S.exc||z.l.ab),hid=b.nt.length-L.length;
+return `<label class="ck"><input type="checkbox" data-a="exc" ${S.exc?'checked':''}> شارتینگ بر پایه استثنا (فقط موارد غیرطبیعی/پرخطر)</label>
+${cu&&!b.lock?`<div>${CH.map((c,k)=>`<button class="btn sm" data-a="chip" data-b="${i}" data-i="${k}">${c}</button>`).join(' ')}</div><div class="acts"><button class="btn sm" data-a="batch" data-b="${i}">ثبت دسته‌ای موارد پایه پایدار</button></div>`:''}
+${L.map(z=>{const l=z.l,bad=l.b!==b.id||l.sh!==S.shift;return `<div class="ln"><span class="sub">[تخت ${l.b} · ${l.sh} · ${l.t} · ${l.w}]${l.add?' (الحاقیه)':''}</span><input type="text" style="flex:1" data-a="ned" data-b="${i}" data-i="${z.j}" value="${l.x}" ${b.lock?'readonly':''}>${bad?ch('ناهمخوان — کپی‌شده؟','r'):''}${cu&&!b.lock?`<button class="btn sm" data-a="ndel" data-b="${i}" data-i="${z.j}">حذف</button>`:''}</div>`}).join('')||'<span class="sub">هنوز خطی نیست</span>'}
+${hid?`<div class="sub">${fa(hid)} خط پایه در حالت استثنا پنهان است</div>`:''}${b.lock?ch('قفل شد '+b.lock,'g'):cu?`<button class="btn p" data-a="lock" data-b="${i}">تأیید و قفل گزارش</button>`:''}`}
+function verM(){const v=S.ver,b=S.beds[v.b],m=b.m[v.i],two=m.hr&&S.dual;return `<div class="ov"><div class="md"><h3>تأیید دو شناسه پیش از اجرا</h3><div class="sub">${b.nm} — ${m.n} ${m.od} ${m.rt}</div><label class="ck"><input type="checkbox" id="v1"> نام/کد بیمار با دستبند مطابقت دارد</label><label class="ck"><input type="checkbox" id="v2"> شناسه دوم (تاریخ تولد/شماره پرونده) تأیید شد</label>${two?`<div class="warn">داروی پرخطر: تأیید مستقل نفر دوم لازم است</div><select id="v3"><option>پرستار ب</option><option>پرستار ج</option></select>`:''}<div class="acts" style="margin-top:10px"><button class="btn p" data-a="vok">تأیید و ثبت اجرا</button><button class="btn" data-a="vx">انصراف</button></div></div></div>`}
+function fixM(){const o=S.log.find(l=>l.id===S.fix);return `<div class="ov"><div class="md"><h3>اصلاحیه برای #${fa(o.id)}</h3><div class="sub">ورودی اصلی حذف یا تغییر نمی‌شود؛ اصلاحیه به‌صورت ورودی جدید افزوده می‌شود. «${o.x}»</div><label>دلیل (الزامی)</label><select id="fr">${['خطای تایپی','اطلاعات تکمیلی','ثبت برای بیمار/تخت اشتباه','سایر'].map(x=>`<option>${x}</option>`).join('')}</select><label>متن اصلاح</label><input type="text" id="ft"><div class="acts" style="margin-top:10px"><button class="btn p" data-a="fok">افزودن اصلاحیه</button><button class="btn" data-a="fx">انصراف</button></div></div></div>`}
+const PL=['ثبت دستور','ثبت اجرا (MAR)','تحویل گرفتن','مشاهده Audit','اصلاح Audit با دلیل','پیکربندی/FHIR'],PM={doc:[1,0,0,1,0,0],cur:[0,1,0,1,0,0],nxt:[0,0,1,1,0,0],sup:[0,0,0,1,1,0],adm:[0,0,0,1,0,1]};
+const rbac=()=>`<div class="sub" style="padding:4px 14px">🔐 RBAC — ${RN[S.role]}: ${PL.filter((p,i)=>PM[S.role][i]).join(' · ')}</div>`;
+function kpi2(){const B=S.beds,hc=Math.round(B.filter((b,i)=>S.acc[i]&&b.ip.rb).length/B.length*100),k=(v,l,f)=>`<div class="card kpi"><b>${v}</b>${l}<div class="sub">${f}</div></div>`;
+return `<div class="card"><h3>شاخص‌های استاندارد ${ch('داده شبیه‌سازی‌شده','a')}</h3><div class="kpis">${k(fa(hc)+'٪','تکمیل تحویل ساختاریافته (I-PASS)','تحویل‌های دارای I-PASS و read-back ÷ کل تخت‌ها (زنده)')}${k('۲٫۱ دقیقه','Time-to-Ack دستور پرخطر','ارسال دستور تا «دیدم/دریافت شد»')}${k('۹۱٪','کشف مغایرت پیش از اجرا','مغایرت‌های کشف‌شده قبل از تزریق ÷ کل')}${k('۱۴','نوبت معوقه جلوگیری‌شده','اعلان پیش از سررسید')}${k(fa(S.nm.length),'خطای نزدیک‌به‌وقوع','ناشناس، بدون نام (زنده)')}</div></div>`}
+function comp(){const B=S.beds,bi=+S.sb,sb=B[bi],r=nws(sb.v),tr=tier(r);
+const sbar=`S: تخت ${sb.id}، NEWS2 ${fa(r.s)}؛ فشار ${fa(sb.v.sys)}/${fa(sb.v.dia)}، ضربان ${fa(sb.v.hr)}، تنفس ${fa(sb.v.rr)}، دما ${fa(sb.v.t)}، SpO2 ${fa(sb.v.spo2)}٪، GCS ${fa(sb.v.gcs)}\nB: ${fa(sb.age)} ساله، ${sb.dx}، حساسیت: ${sb.al||'ندارد'}، کد ${sb.code}\nA: ${tr[0]}\nR: ${S.rec}`;
+const T=['کمبود/ناقص بودن اطلاعات','وقفه و حواس‌پرتی','داروهای مشابه (LASA)','بار کاری و نیروی انسانی','ارتباط/تحویل ناکافی','ابزار یا کاردکس'];
+return `<div class="card"><h3>استاندارد و انطباق ${ch('داده شبیه‌سازی‌شده','a')}</h3>
+${sec('c1','SBAR — ارتقای وضعیت به پزشک',`<select data-s="sb">${B.map((b,i)=>`<option value="${i}" ${i===bi?'selected':''}>تخت ${b.id}</option>`).join('')}</select> <select data-s="rec">${['ویزیت فوری بیمار','بازبینی دستورات دارویی','درخواست آزمایش/ABG','افزایش دفعات پایش'].map(x=>`<option ${x===S.rec?'selected':''}>${x}</option>`).join('')}</select><pre style="white-space:pre-wrap;font-family:inherit;background:var(--bg);padding:8px;border-radius:8px">${sbar}</pre><button class="btn p sm" data-a="sbl">ثبت ارسال در تاریخچه</button>`,1)}
+${sec('c2','NEWS2 تخت‌ها',B.map(b=>`<div class="ln"><span>تخت ${b.id}</span><span>${nw(b)} ${tier(nws(b.v))[0]}</span></div>`).join(''),1)}
+${sec('c3','ایمنی دارویی (ISMP / ۵ درست)',`<label class="ck"><input type="checkbox" data-a="dual" ${S.dual?'checked':''}> تأیید دو‌نفره برای داروهای پرخطر (انسولین، هپارین، پتاسیم، انفوزیون‌ها)</label><div class="sub">LASA و کنترل نگارش دوز (صفر ابتدایی/انتهایی، «U») در MAR و فرم دستور فعال است.</div>${B.map((b,i)=>`<div>تخت ${b.id} — تطبیق دارویی: ${['پذیرش','انتقال/تغییر سطح','ترخیص'].map((x,j)=>`<label class="ck" style="display:inline-flex"><input type="checkbox" data-a="rc" data-b="${i}" data-i="${j}" ${b.rc[j]?'checked':''}> ${x}</label>`).join(' ')}</div>`).join('')}`)}
+${sec('c4','ایمنی بیمار و فرهنگ عادلانه',`<div class="sub">تأیید دو شناسه قبل از اجرای دارو (پنجره تأیید) فعال است.</div><select id="nmt">${T.map(x=>`<option>${x}</option>`).join('')}</select> <input type="text" id="nmn" placeholder="توضیح کوتاه (بدون نام افراد)"> <button class="btn p sm" data-a="nm">ثبت خطای نزدیک‌به‌وقوع</button><div class="sub">غیرتنبیهی: فقط برچسب علت ریشه‌ای، بدون نام. ثبت‌شده: ${fa(S.nm.length)}</div>`)}
+${sec('c5','RBAC و Audit',`<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:12px"><tr><th></th>${PL.map(p=>`<th>${p}</th>`).join('')}</tr>${Object.keys(RN).map(r=>`<tr style="${r===S.role?'background:var(--pl)':''}"><td>${RN[r]}</td>${PM[r].map(x=>`<td style="text-align:center">${x?'✔':'—'}</td>`).join('')}</tr>`).join('')}</table></div><div class="sub">Audit فقط‌افزودنی است؛ اصلاح فقط با دلیل اجباری و به‌صورت ورودی جدید (نقش سوپروایزر/ادمین).</div>`)}
+${sec('c6','معماری اتصال (FHIR / HL7-ready)',`<div class="sub">نگاشت پیشنهادی: Patient · Encounter · AllergyIntolerance · MedicationRequest (دستور) · MedicationAdministration (MAR) · Observation (علائم حیاتی/I&O) · Communication (SBAR) · AuditEvent/Provenance (تاریخچه). پیام‌های HL7 v2: ADT، ORM، ORU. احراز هویت SMART on FHIR/OAuth2، رمزنگاری TLS، مجوز بر پایه نقش. این دمو هیچ اتصال واقعی ندارد.</div>`)}</div>`}
+const cd=m=>(m<0?'معوق ':'')+fa(Math.floor(Math.abs(m)/60))+'س '+fa(Math.abs(m)%60)+'د';
+function sysNotify(t){try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('شیفت‌چک',{body:t,icon:'./icons/icon-192.png',tag:'sc-order',dir:'rtl',lang:'fa',vibrate:[200,100,200]}))}catch(e){}}
+function askNotif(){if(!('Notification' in window)){toast('این مرورگر اعلان را پشتیبانی نمی‌کند');return}Notification.requestPermission().then(p=>{toast(p==='granted'?'اعلان فعال شد':'اجازه‌ی اعلان داده نشد');render()})}
+function toast(t){if(t.startsWith('🔔'))sysNotify(t.slice(2).trim());const d=document.createElement('div');d.textContent=t;document.getElementById('toast').append(d);setTimeout(()=>d.remove(),4500);try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function issues(b,m){const r=[];if(m.st==='d'||m.st==='x')return r;
+if(m.hold&&m.kd!=='—')r.push('دستور قطع/Hold صادر شده ولی روی کاردکس باز است');else if(!m.hold&&m.od!==m.kd)r.push('دوز کاردکس ('+m.kd+') با دستور پزشک ('+m.od+') متفاوت است');
+if(b.diet==='NPO'&&m.rt==='PO')r.push('بیمار NPO است — داروی خوراکی نیاز به بازبینی دارد');
+if(m.ty!=='PRN'&&m.at<S.sim)r.push('نوبت دارو معوق است');return r}
+const crit=(b,m)=>m.hr||m.urg==='پرخطر';
+const warns=v=>({sys:v.sys<90||v.sys>160,hr:v.hr<50||v.hr>110,rr:v.rr<10||v.rr>24,t:v.t<36||v.t>38,spo2:v.spo2<92,gcs:v.gcs<14,pain:v.pain>=7,bs:v.bs<70||v.bs>250});
+const bedState=(b,i)=>{const is=b.m.flatMap(m=>issues(b,m).map(x=>({m,x}))),uo=S.ord.filter(o=>o.b===i&&!o.ack),cu=is.filter(z=>z.m.hr||z.x.includes('معوق')&&z.m.hr).length+uo.filter(o=>o.urg!=='عادی').length;return{is,uo,cu}};
+function patient(b){return `<div class="hd"><b style="font-size:16px">تخت ${b.id}</b> · ${b.nm} · ${fa(b.age)} ساله · ${fa(b.wt)} kg<div class="sub">تشخیص: ${b.dx} · پزشک معالج: ${b.dr}</div>
+${b.al?`<div class="al">⚠ حساسیت دارویی: ${b.al}</div>`:''}${ch(b.diet==='NPO'?'NPO':'رژیم: '+b.diet,b.diet==='NPO'?'r':'t')}${b.fall?ch('خطر سقوط','a'):''}${ch('Braden '+fa(b.br)+(b.br<=15?' (خطر زخم بستر)':''),b.br<=15?'a':'g')}${b.iso?ch('ایزولاسیون '+b.iso,'a'):''}${ch('کد: '+b.code,b.code==='DNR'?'r':'g')}</div>`}
+function mar(b,bi){return b.m.map((m,i)=>{const is=issues(b,m),t=m.at-S.sim;
+const st=m.st==='d'?ch('انجام شد','g'):m.st==='x'?ch('عدم اجرا: '+m.why,'a'):m.ty==='PRN'?ch('PRN','t'):t<0?ch(cd(t),'r'):t<=60?ch('نزدیک نوبت '+cd(t),'a'):ch('نوبت '+cd(t),'g');
+return `<div class="med"><div class="mh"><span><b>${m.n}</b> ${m.od==='—'?'(قطع)':m.od} · ${m.rt} · ${ch(m.ty,m.ty==='STAT'?'r':'t')}${m.hr?ch('پرخطر','r'):''}${m.lasa?ch(m.lasa,'a'):''}</span>${st}</div>
+${is.map(x=>`<div class="iss">⚠ ${x}</div>`).join('')}${S.role==='cur'&&!m.st?`<div class="acts"><button class="btn sm p" data-a="done" data-b="${bi}" data-i="${i}">☑ اجرا شد</button><button class="btn sm" data-a="nog" data-b="${bi}" data-i="${i}">عدم اجرا…</button></div>`:''}</div>`}).join('')}
+function lines(b,bi){return b.ln.map((l,j)=>{const t=l[2]-S.sim,c=t<=0?'r':t<=480?'a':'g';return `<div class="ln"><span><b>${l[0]}</b> · ${l[1]}</span>${ch(t<=0?'سررسید تعویض — '+cd(t):'تعویض تا '+cd(t),c)}${S.role==='cur'?`<button class="btn sm" data-a="lc" data-b="${bi}" data-i="${j}">ثبت تعویض</button>`:''}</div>`}).join('')}
+function vit(b,bi){const w=warns(b.v),F=[['sys','سیستول'],['dia','دیاستول'],['hr','HR'],['rr','RR'],['t','Temp'],['spo2','SpO2'],['gcs','GCS'],['pain','درد'],['bs','قند']],nw=Object.values(w).filter(Boolean).length,bal=b.io.i-b.io.o;
+return `${newsBox(b,bi)}${nw?`<div class="warn">هشدار زودهنگام: ${fa(nw)} مقدار خارج از محدوده</div>`:''}<div class="vg">${F.map(f=>`<div class="${w[f[0]]?'w':''}"><span class="sub">${f[1]}</span><br><b>${fa(b.v[f[0]])}</b></div>`).join('')}</div>
+${S.role==='cur'?`<div class="vg">${F.map(f=>`<input type="text" inputmode="decimal" id="v${bi}${f[0]}" placeholder="${f[1]}">`).join('')}</div><button class="btn sm p" data-a="vs" data-b="${bi}">ثبت علائم حیاتی</button>`:''}
+<div style="margin-top:6px">Intake: <b>${fa(b.io.i)}</b> · Output: <b>${fa(b.io.o)}</b> ml · تعادل: ${ch((bal>0?'+':'')+fa(bal)+' ml',Math.abs(bal)>500?'a':'g')}</div>
+${S.role==='cur'?`<div class="acts"><input type="text" id="ii${bi}" placeholder="ورودی ml" size="8"><input type="text" id="io${bi}" placeholder="خروجی ml" size="8"><button class="btn sm" data-a="io" data-b="${bi}">افزودن</button></div>`:''}`}
+function hand(b,bi){const s=bedState(b,bi),od=b.m.filter(m=>m.ty!=='PRN'&&!m.st&&m.at<S.sim),up=b.ln.filter(l=>l[2]-S.sim<=480),dn=b.m.filter(m=>m.st==='d').length,CL=['جابه‌جایی هر ۲ ساعت','آموزش به بیمار','ارزیابی درد و پوست'];
+return `<div class="sub">الف) انجام‌شده شیفت قبل: ${fa(dn)} دارو اجرا شد</div><div>ب) دستورهای باز پزشک: ${s.uo.length?s.uo.map(o=>ch(o.msg,'a')).join(''):ch('ندارد','g')}</div><div>ج) داروهای معوق: ${od.length?od.map(m=>ch(m.n,'r')).join(''):ch('ندارد','g')}</div>
+<div>د) تعویض‌های این شیفت: ${up.length?up.map(l=>ch(l[0]+' '+cd(l[2]-S.sim),l[2]-S.sim<=0?'r':'a')).join(''):ch('ندارد','g')}</div><div>هـ) آزمایش/مشاوره در انتظار: ${b.labs.map(x=>ch(x,'t')).join('')}</div>
+<div>و) چک‌لیست مراقبت:${CL.map((c,j)=>`<label class="ck"><input type="checkbox" data-a="cl" data-b="${bi}" data-i="${j}" ${b.cl[j]?'checked':''}> ${c}</label>`).join('')}</div>
+${ipass(b,bi)}${S.acc[bi]?ch('تحویل گرفته شد','g'):`<button class="btn p" data-a="acc" data-b="${bi}">شروع و تحویل گرفتم</button>`}`}
+const sec=(k,t,body,def)=>`<details data-k="${k}" ${(S.open[k]??def)?'open':''}><summary>${t}</summary>${body}</details>`;
+function bedCard(b,i){const s=bedState(b,i);return `<div class="card"><div style="float:left">${s.is.length?ch(fa(s.is.length)+' مغایرت','r'):ch('بدون مغایرت','g')}${nw(b)}</div>${patient(b)}
+${sec('m'+i,'کاردکس / MAR',mar(b,i),1)}${sec('l'+i,'خطوط، سرم و پانسمان',lines(b,i),S.role==='nxt')}${sec('v'+i,'علائم حیاتی و I&O',vit(b,i),S.role==='cur')}${S.role==='nxt'?sec('h'+i,'تحویل شیفت',hand(b,i),1):''}${S.role==='cur'||S.role==='nxt'?sec('n'+i,'گزارش پرستاری (پیش‌نویس خودکار)',noteUI(b,i),S.role==='cur'):''}</div>`}
+function ordRow(o,oi){const act=S.role==='cur'&&!o.ack?`<div class="acts">${o.seen?'':`<button class="btn sm" data-a="seen" data-i="${oi}">دیدم / دریافت شد</button>`}<button class="btn sm p" data-a="oack" data-i="${oi}">اجرا و تطبیق شد</button><button class="btn sm d" data-a="oflag" data-i="${oi}">مغایرت</button></div>`:'';
+return `<div class="med"><b>تخت ${beds()[o.b].id}</b> · ${o.msg} ${o.urg!=='عادی'?ch(o.urg,'r'):''}${o.ack?ch('اجرا و تطبیق شد','g'):o.flag?ch('مغایرت','r'):o.seen?ch('دیده شد','a'):ch('خوانده‌نشده','r')}${act}</div>`}
+const beds=()=>S.beds;
+function panel(){const a=S.beds.map((b,i)=>bedState(b,i)),n=a.reduce((s,x)=>s+x.is.length+x.uo.length,0),tot=S.beds.reduce((s,b)=>s+b.m.length,0),pct=Math.max(0,Math.round((1-n/(tot+S.ord.length||1))*100));
+return `<div class="card"><h3>آمادگی تحویل شیفت</h3><div class="bar"><i style="width:${pct}%"></i></div><div class="sub">${fa(pct)}٪ · ${fa(n)} مورد باز</div></div>`}
+function kpi(){const k=(v,l)=>`<div class="card kpi"><b>${v}</b><span class="sub">${l}</span></div>`;return `<div class="card"><h3>شاخص‌های کیفیت ${ch('داده شبیه‌سازی‌شده','a')}</h3><div class="kpis">${k('۸۷٪','نرخ کشف مغایرت')}${k('۳٫۲ دقیقه','میانگین زمان تأیید دستور')}${k('۱۲','نوبت معوقه جلوگیری‌شده')}${k(panel().match(/(\S+)٪ ·/)[1]+'٪','آمادگی تحویل (زنده)')}</div></div>`}
+const TI=[['هپارین','۵۰۰۰ واحد','۵۰۰۰ واحد',0],['انسولین','۱۰ واحد','۸ واحد',1],['سفتریاکسون','باز','قطع/Hold',1],['پتاسیم','۲۰ mEq','۲۰ mEq',0],['آموکسی‌سیلین','باز','حساسیت پنی‌سیلین',1]];
+function train(){const t=S.tr;if(!t)return `<div class="card"><h3>حالت آموزش</h3><p class="sub">مغایرت‌های عمدی را در ۴۰ ثانیه پیدا کنید.</p><button class="btn p" data-a="ts">شروع تمرین</button></div>`;
+let tp=0,fp=0;if(t.done)TI.forEach((r,i)=>{if(t.f[i])r[3]?tp++:fp++});
+return `<div class="card"><h3>حالت آموزش <b id="tm" style="float:left">${t.done?'پایان':fa(t.left)+' ثانیه'}</b></h3>${TI.map((r,i)=>`<div class="tr ${t.done&&r[3]?'f':''}"><span>${r[0]}</span><span>کاردکس: ${r[1]}</span><span>دستور: ${r[2]}</span>${t.done?(t.f[i]?(r[3]?'✅':'❌'):r[3]?'⛔':''):`<button class="btn sm ${t.f[i]?'d':''}" data-a="tf" data-i="${i}">${t.f[i]?'مغایرت ✓':'مغایرت؟'}</button>`}</div>`).join('')}${t.done?`<p><b>امتیاز: ${fa(Math.max(0,tp*20-fp*10))} از ۶۰</b></p><button class="btn p" data-a="ts">تمرین مجدد</button>`:`<button class="btn p" data-a="te">ثبت پاسخ</button>`}</div>`}
+function modal(){if(S.ver)return verM();if(S.fix!==null)return fixM();
+if(S.guard!==null)return `<div class="ov"><div class="md"><h3>یادآور ایمنی قبل از تحویل گرفتن</h3><div class="warn">برای تخت ${S.beds[S.guard].id} هنوز مغایرت یا هشدار بازبینی‌نشده وجود دارد. «دریافت/بررسی» با «اجرا و تطبیق» یکی نیست. این یادآور برای ایمنی بیمار است، نه ارزیابی افراد.</div><div class="acts"><button class="btn p" data-a="gb">بازگشت و بررسی</button><button class="btn" data-a="go">ادامه و ثبت در تاریخچه</button></div></div></div>`;
+if(S.why)return `<div class="ov"><div class="md"><h3>دلیل عدم اجرا (الزامی)</h3><select id="wy">${['NPO','افت فشار خون','عدم دسترسی وریدی','امتناع بیمار','سایر'].map(x=>`<option>${x}</option>`).join('')}</select><div class="acts" style="margin-top:10px"><button class="btn p" data-a="wok">ثبت</button><button class="btn" data-a="wx">انصراف</button></div></div></div>`;
+if(!S.modal)return'';
+return `<div class="ov"><div class="md"><h3>ثبت سریع دستور</h3><label>تخت</label><select id="fb">${S.beds.map((b,i)=>`<option value="${i}">${b.id}</option>`).join('')}</select><label>دارو</label><select id="fm">${['هپارین','انسولین رگولار','سفتریاکسون','پتاسیم (KCl)','سفازولین'].map(x=>`<option>${x}</option>`).join('')}</select>
+<label>اقدام</label><div class="pills">${[['hold','قطع/Hold'],['dose','تغییر دوز'],['new','دستور جدید']].map((x,i)=>`<label><input type="radio" name="ac" value="${x[0]}" ${i?'':'checked'}><span>${x[1]}</span></label>`).join('')}</div>
+<label>فوریت</label><div class="pills">${['عادی','فوری','پرخطر'].map((x,i)=>`<label><input type="radio" name="ur" value="${x}" ${i?'':'checked'}><span>${x}</span></label>`).join('')}</div>
+<label>دوز جدید <span class="sub">(کنترل صفر ابتدایی/انتهایی و U)</span></label><input type="text" id="fd" placeholder="مثلاً ۶ واحد"><label>یادداشت</label><input type="text" id="fn"><div class="acts" style="margin-top:10px"><button class="btn p" data-a="send">ثبت و ارسال به پرستار مسئول</button><button class="btn" data-a="mx">انصراف</button></div></div></div>`}
+function render(){const A=S.role,un=S.ord.filter(o=>!o.seen).length;
+const inbox=(A==='cur'||A==='doc')&&S.ord.length?`<div class="card"><h3>دستورهای پزشک — ارسال‌شده به ${S.N}</h3>${S.ord.map(ordRow).join('')}</div>`:'';
+const main1=(A==='doc'?`<button class="btn p" style="margin-bottom:10px" data-a="mo">＋ ثبت سریع دستور</button>`:'')+inbox+(A==='sup'?kpi2()+train():'')+`<div class="beds">${S.beds.map(bedCard).join('')}</div>`;
+const main=S.view==='comp'?comp():main1;document.getElementById('app').innerHTML=`<div class="top"><span class="logo">⚕ شیفت‌چک</span><select data-s="shift">${['صبح','عصر','شب'].map(x=>`<option ${x==S.shift?'selected':''}>${x}</option>`).join('')}</select>
+<div class="roles">${Object.keys(RN).map(r=>`<button class="${r==A?'on':''}" data-a="role" data-r="${r}">${RN[r]}${r==='cur'&&un?`<span class="bdg">${fa(un)}</span>`:''}</button>`).join('')}</div>
+<button class="btn sm ${S.view==='comp'?'p':''}" data-a="view">${S.view==='comp'?'بازگشت به تخت‌ها':'استاندارد و انطباق'}</button><span class="sub">زمان شبیه‌سازی: +${fa(S.sim/60)} ساعت</span><button class="btn sm" data-a="notif">${window.Notification&&Notification.permission==='granted'?'🔔 اعلان فعال':'فعال‌سازی اعلان'}</button><button class="btn sm" data-a="adv">⏩ ۲ ساعت جلو</button><span style="flex:1"></span><button class="btn d sm" data-a="inj">تزریق خطای مخفی</button><button class="btn sm" data-a="reset">ریست دمو</button></div>
+<div class="ban">نسخه دموی آموزشی و شبیه‌سازی — جایگزین HIS یا تصمیم بالینی نیست</div>
+${rbac()}<div class="wrap"><main>${main}</main><aside>${A==='nxt'||A==='sup'?panel():''}<div class="card"><h3>تاریخچه (Audit Trail، فقط‌افزودنی) · شیفت ${S.shift}</h3><div class="log">${S.log.length?S.log.map(l=>`<div><time>${l.t}</time>${ch('#'+fa(l.id),'t')}<b>${l.w}:</b> ${l.x}${l.fx?ch('اصلاحیه','a'):''} ${S.role==='sup'||S.role==='adm'?`<button class="btn sm" data-a="fix" data-i="${l.id}">اصلاح</button>`:''}</div>`).join(''):'<span class="sub">هنوز رویدادی نیست</span>'}</div></div></aside></div>${modal()}`}
+const V=id=>document.getElementById(id).value;
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)S.open[k]=e.target.open},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||['checkbox','text','select-one'].includes(t.type))return;const a=t.dataset.a,d=t.dataset,b=S.beds[d.b];
+if(a==='role'){S.role=d.r}
+else if(a==='done'){S.ver={b:+d.b,i:+d.i}}
+else if(a==='nog'){S.why={b:+d.b,i:+d.i};render();return}
+else if(a==='wok'){const w=S.why,m=S.beds[w.b].m[w.i];m.st='x';m.why=V('wy');note(w.b,`${m.n} اجرا نشد؛ دلیل: ${m.why}`,1);lg(S.N,`تخت ${S.beds[w.b].id} · ${m.n}: اجرا نشد — ${m.why}`);S.why=null}
+else if(a==='wx')S.why=null;
+else if(a==='vs'){const k=['sys','dia','hr','rr','t','spo2','gcs','pain','bs'];k.forEach(x=>{const e=document.getElementById('v'+d.b+x),n=parseFloat((e.value||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));if(!isNaN(n))b.v[x]=n});{const w=nws(b.v);note(+d.b,`علائم حیاتی: فشار ${fa(b.v.sys)}/${fa(b.v.dia)}، ضربان ${fa(b.v.hr)}، تنفس ${fa(b.v.rr)}، دما ${fa(b.v.t)}، SpO2 ${fa(b.v.spo2)}٪، GCS ${fa(b.v.gcs)}؛ NEWS2=${fa(w.s)}`,w.s>=5||w.m3)}lg(S.N,`تخت ${b.id}: علائم حیاتی ثبت شد`+(Object.values(warns(b.v)).some(Boolean)?' (هشدار زودهنگام)':''))}
+else if(a==='io'){const n=x=>parseFloat((V(x)||'0').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)))||0;b.io.i+=n('ii'+d.b);b.io.o+=n('io'+d.b);note(+d.b,`جذب و دفع: Intake ${fa(b.io.i)}، Output ${fa(b.io.o)} میلی‌لیتر`,0);lg(S.N,`تخت ${b.id}: I&O به‌روز شد`)}
+else if(a==='mo')S.modal=1;else if(a==='mx')S.modal=0;
+else if(a==='notif'){askNotif();return}
+else if(a==='view')S.view=S.view==='comp'?'main':'comp';
+else if(a==='sbar'){S.sb=+d.b;S.view='comp'}
+else if(a==='sbl'){const x=S.beds[+S.sb];lg(S.N,`SBAR تخت ${x.id} به پزشک ارسال شد (NEWS2 ${fa(nws(x.v).s)})`);toast('SBAR در تاریخچه ثبت شد')}
+else if(a==='nm'){const tg=V('nmt');S.nm.push(tg);lg('فرهنگ عادلانه (ناشناس)',`خطای نزدیک‌به‌وقوع — علت ریشه‌ای: ${tg}${V('nmn')?' · '+V('nmn'):''}`)}
+else if(a==='fix')S.fix=+d.i;else if(a==='fx')S.fix=null;
+else if(a==='fok'){const o=S.log.find(l=>l.id===S.fix);lg(RN[S.role],`اصلاحیه برای #${fa(o.id)} — دلیل: ${V('fr')} — ${V('ft')||'—'}`);S.log[0].fx=1;S.fix=null}
+else if(a==='vx')S.ver=null;
+else if(a==='vok'){const v=S.ver,B=S.beds[v.b],m=B.m[v.i];if(!document.getElementById('v1').checked||!document.getElementById('v2').checked){toast('هر دو شناسه باید تأیید شود');return}const two=m.hr&&S.dual;m.st='d';lg(S.N,`تخت ${B.id} · ${m.n}: اجرا شد — دو شناسه تأیید${two?' + تأیید دوم: '+V('v3'):''}`);note(v.b,`${m.n} ${m.od} ${m.rt} طبق دستور اجرا شد (دو شناسه${two?'، دو‌نفره':''})`,m.hr);S.ver=null}
+else if(a==='chip')note(+d.b,CH[d.i],0);
+else if(a==='batch')note(+d.b,'موارد پایه پایدار (هوشیار، علائم حیاتی در محدوده، پوست و پانسمان سالم) دسته‌ای ثبت شد',0);
+else if(a==='ndel')S.beds[d.b].nt.splice(d.i,1);
+else if(a==='lock'){const B=S.beds[d.b],bad=B.nt.filter(l=>l.b!==B.id||l.sh!==S.shift);if(bad.length){toast('⚠ خط ناهمخوان با تخت/شیفت؛ حذف یا اصلاح کنید');render();return}B.lock=tm();lg(S.N,`تخت ${B.id}: گزارش پرستاری تأیید و قفل شد (${fa(B.nt.length)} خط)`)}
+else if(a==='lc'){const l=b.ln[d.i];l[2]=S.sim+2880;note(+d.b,`${l[0]} تعویض شد`,0);lg(S.N,`تخت ${b.id}: ${l[0]} تعویض شد`)}
+else if(a==='send'){const bi=+V('fb'),B=S.beds[bi],n=V('fm'),ac=document.querySelector('[name=ac]:checked').value,ur=document.querySelector('[name=ur]:checked').value,dz=V('fd')||'دوز جدید';if(notation(V('fd'))){toast('⚠ '+notation(V('fd')));return}
+let m=B.m.find(x=>x.n===n);if(!m){m=M(n,'—','—','IV','روتین',60);B.m.push(m)}
+m.urg=ur;m.st='';if(ac==='hold'){m.hold=1;m.od='—'}else{m.hold=0;m.od=dz}
+const L={hold:'قطع/Hold',dose:'تغییر دوز',new:'دستور جدید'}[ac],msg=`${n}: ${L}${ur!=='عادی'?' ('+ur+')':''}`;
+S.ord.unshift({b:bi,med:n,msg,urg:ur,seen:0,ack:0,flag:0});lg('پزشک '+B.dr,`تخت ${B.id} · ${msg}`+(issues(B,m).length?' ← مغایرت با کاردکس':''));S.modal=0;toast(`🔔 دستور جدید برای ${S.N} — تخت ${B.id}`)}
+else if(a==='seen'){const o=S.ord[d.i];o.seen=1;note(o.b,`دستور «${o.med}» دیده و دریافت شد`,0);lg(S.N,`تخت ${S.beds[o.b].id}: دیدم/دریافت شد — ${o.med}`)}
+else if(a==='oack'){const o=S.ord[d.i],B=S.beds[o.b],m=B.m.find(x=>x.n===o.med);o.seen=o.ack=1;o.flag=0;if(m){m.kd=m.od;if(m.hold)m.kd='—',m.st='x',m.why='قطع طبق دستور'}note(o.b,`دستور پزشک «${o.med}» اجرا و با کاردکس تطبیق داده شد`,1);lg(S.N,`تخت ${B.id}: اجرا و تطبیق شد — ${o.med}`)}
+else if(a==='oflag'){const o=S.ord[d.i];o.seen=1;o.flag=1;lg(S.N,`تخت ${S.beds[o.b].id}: مغایرت/نیاز به توضیح — ${o.med}`)}
+else if(a==='acc'){if(!b.ip.rb||!b.ip.sev){toast('ابتدا I-PASS: وضعیت بیمار و read-back را تکمیل کنید');return}const s=bedState(b,+d.b);if(s.is.length||s.uo.length){S.guard=+d.b}else{S.acc[d.b]=1;note(+d.b,'تحویل شیفت گرفته شد (I-PASS با read-back)',0);lg('شیفت بعد',`تخت ${b.id}: شروع و تحویل گرفتم`)}}
+else if(a==='gb')S.guard=null;else if(a==='go'){S.acc[S.guard]=1;lg('شیفت بعد',`تخت ${S.beds[S.guard].id}: تحویل گرفته شد با موارد باز، پس از یادآور ایمنی`);S.guard=null}
+else if(a==='adv'){S.sim+=120;lg('سیستم','زمان شبیه‌سازی ۲ ساعت جلو رفت')}
+else if(a==='inj'){const B=S.beds[2],m=B.m[1];m.kd='۱۰۰۰ mg';m.st='';lg('سیستم',`خطای مخفی: دوز کاردکس تخت ${B.id} · ${m.n} با دستور متفاوت شد`)}
+else if(a==='reset'){S.beds=init();S.sim=0;S.log=[];S.ord=[];S.acc={};S.tr=null;clearInterval(S.tt)}
+else if(a==='ts'){clearInterval(S.tt);S.tr={left:40,f:{},done:0};S.tt=setInterval(()=>{S.tr.left--;const el=document.getElementById('tm');if(S.tr.left<=0){S.tr.done=1;clearInterval(S.tt);render()}else if(el)el.textContent=fa(S.tr.left)+' ثانیه'},1000)}
+else if(a==='tf')S.tr.f[d.i]=!S.tr.f[d.i];else if(a==='te'){S.tr.done=1;clearInterval(S.tt)}
+render()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.s){S[t.dataset.s]=t.value;render()}else if(t.dataset.a){const a=t.dataset.a,b=S.beds[t.dataset.b]||{},i=t.dataset.i;
+if(a==='cl')b.cl[i]=t.checked?1:0;else if(a==='rb')b.ip.rb=t.checked?1:0;else if(a==='sev')b.ip.sev=t.value;else if(a==='cont')b.ip.cont=t.value;
+else if(a==='ned'){b.nt[i].x=t.value;lg(S.N,`تخت ${b.id}: خط گزارش پرستاری ویرایش شد`)}
+else if(a==='rc'){b.rc[i]=t.checked?1:0;lg(S.N,`تخت ${b.id}: چک‌پوینت تطبیق دارویی (${['پذیرش','انتقال','ترخیص'][i]}) ${t.checked?'انجام شد':'برگشت'}`);render()}
+else if(a==='dual'){S.dual=t.checked?1:0;render()}else if(a==='exc'){S.exc=t.checked?1:0;render()}}});
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script></body></html>
