@@ -1,0 +1,1 @@
+window.FB_CONFIG={apiKey:"AIzaSyAVtg6suGtWSNO12Axk-xiQYmk1J158FUI",authDomain:"shiftchek.firebaseapp.com",projectId:"shiftchek",storageBucket:"shiftchek.firebasestorage.app",messagingSenderId:"724978507724",appId:"1:724978507724:web:805fdb04dcb661b406c769"};

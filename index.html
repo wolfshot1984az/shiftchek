@@ -36,7 +36,7 @@ details{border-top:1px solid var(--bd);margin-top:6px;padding-top:4px}summary{cu
 .warn{background:var(--rl);color:var(--r);border-radius:8px;padding:8px;font-size:13px;margin:8px 0}.ck{display:flex;gap:6px;align-items:center;margin:3px 0;font-size:13px}
 .tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px}.tr.f{background:var(--al)}
 #toast{position:fixed;top:10px;left:10px;z-index:20;display:flex;flex-direction:column;gap:6px}#toast div{background:var(--pri);color:#fff;padding:9px 14px;border-radius:10px;box-shadow:0 4px 14px #0004}
-</style></head><body><div id="app"></div><div id="toast"></div><script src="./drugs.js"></script>
+</style></head><body><div id="app"></div><div id="toast"></div><script src="./drugs.js"></script><script src="./firebase-config.js"></script>
 <script>
 const M=(n,kd,od,rt,ty,at,x={})=>({n,kd,od,rt,ty,at,st:'',hr:0,hold:0,lasa:'',why:'',...x});
 const base=()=>[
@@ -93,10 +93,12 @@ ${sec('c5','RBAC و Audit',`<div style="overflow-x:auto"><table style="border-co
 ${sec('c6','معماری اتصال (FHIR / HL7-ready)',`<div class="sub">نگاشت پیشنهادی: Patient · Encounter · AllergyIntolerance · MedicationRequest (دستور) · MedicationAdministration (MAR) · Observation (علائم حیاتی/I&O) · Communication (SBAR) · AuditEvent/Provenance (تاریخچه). پیام‌های HL7 v2: ADT، ORM، ORU. احراز هویت SMART on FHIR/OAuth2، رمزنگاری TLS، مجوز بر پایه نقش. این دمو هیچ اتصال واقعی ندارد.</div>`)}</div>`}
 const pn=s=>parseFloat((s||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
 const SH=['beds','ord','log','n','acc','shift','sim','nm','N'];let noSave=0;
-const save=()=>{if(noSave)return;try{const o={};SH.forEach(k=>o[k]=S[k]);localStorage.setItem('sc-v4',JSON.stringify(o));sessionStorage.setItem('sc-sess',JSON.stringify({user:S.user,role:S.role}));localStorage.setItem('sc-last',JSON.stringify(S.last))}catch(e){}};
-addEventListener('storage',e=>{if(e.key!=='sc-v4'||!e.newValue||!S.user)return;try{const L=JSON.parse(e.newValue),add=L.ord.length-S.ord.length,nb=L.beds.length-S.beds.length;SH.forEach(k=>S[k]=L[k]);
+const save=()=>{if(noSave)return;try{const o={};SH.forEach(k=>o[k]=S[k]);localStorage.setItem('sc-v4',JSON.stringify(o));window.SYNC&&window.SYNC.push(o);sessionStorage.setItem('sc-sess',JSON.stringify({user:S.user,role:S.role}));localStorage.setItem('sc-last',JSON.stringify(S.last))}catch(e){}};
+function applyRemote(L){try{const add=L.ord.length-S.ord.length,nb=L.beds.length-S.beds.length;SH.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]});if(!S.user)return;
 if(S.role==='cur'){if(add>0)L.ord.slice(0,add).forEach(o=>toast('🔔 دستور جدید برای شما — تخت '+S.beds[o.b].id+': '+o.msg));if(nb>0)toast('🔔 بیمار جدید پذیرش شد — تخت '+S.beds[S.beds.length-1].id)}
-const busy=S.modal||S.adm||S.lm||S.ver||S.why||S.guard!==null||S.fix!==null||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'');if(!busy){noSave=1;try{render()}finally{noSave=0}}}catch(x){}});
+const busy=S.modal||S.adm||S.lm||S.ver||S.why||S.guard!==null||S.fix!==null||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'');if(!busy){noSave=1;try{render()}finally{noSave=0}}}catch(x){}}
+window.applyRemote=applyRemote;
+addEventListener('storage',e=>{if(e.key!=='sc-v4'||!e.newValue)return;try{applyRemote(JSON.parse(e.newValue))}catch(x){}});
 function afterAcc(bi){const b=S.beds[bi];b.arch=(b.arch||0)+b.nt.length;b.nt=[];b.hn='';b.lock=0;b.cl=[0,0,0];
 if(S.beds.every((x,i)=>S.acc[i])){const O=['صبح','عصر','شب'];S.shift=O[(O.indexOf(S.shift)+1)%3];S.acc={};S.beds.forEach(x=>x.ip={sev:'',cont:'',rb:0});lg('سیستم','همه‌ی تخت‌ها تحویل گرفته شد — شیفت جدید: '+S.shift);toast('شیفت جدید شروع شد: '+S.shift)}}
 function loginUI(){return `<div class="ban">نسخه دموی آموزشی و شبیه‌سازی — جایگزین HIS یا تصمیم بالینی نیست</div><div class="ov" style="position:static;min-height:80vh"><div class="md"><h3>ورود به شیفت‌چک ⚕</h3><label>نقش شما</label><div class="pills">${Object.keys(RN).map(r=>`<label><input type="radio" name="lr" value="${r}" ${r===(S.last.role||'doc')?'checked':''}><span>${RN[r]}</span></label>`).join('')}</div><label>نام و نام خانوادگی</label><input type="text" id="ln" value="${S.last.name||''}" placeholder="مثلاً دکتر رضایی"><div class="acts" style="margin-top:12px"><button class="btn p" data-a="login">ورود</button></div><div class="sub" style="margin-top:8px">فقط داده‌ی ساختگی؛ نام شما در تاریخچه ثبت می‌شود.</div></div></div>`}
@@ -164,7 +166,7 @@ function render(){save();if(!S.user){document.getElementById('app').innerHTML=lo
 const inbox=(A==='cur'||A==='doc')&&S.ord.length?`<div class="card"><h3>دستورهای پزشک — ارسال‌شده به ${S.N}</h3>${S.ord.map(ordRow).join('')}</div>`:'';
 const main1=(A==='doc'?`<button class="btn p" style="margin-bottom:10px" data-a="mo">＋ ثبت سریع دستور</button><button class="btn" style="margin-bottom:10px;margin-inline-start:6px" data-a="adm">＋ پذیرش بیمار جدید</button>`:'')+inbox+(A==='sup'?kpi2()+train():'')+`<div class="beds">${S.beds.map(bedCard).join('')}</div>`;
 const main=S.view==='comp'?comp():main1;document.getElementById('app').innerHTML=`<div class="top"><span class="logo">⚕ شیفت‌چک</span><select data-s="shift">${['صبح','عصر','شب'].map(x=>`<option ${x==S.shift?'selected':''}>${x}</option>`).join('')}</select>
-<span class="chip c-t">👤 ${S.user.name} — ${RN[A]}</span>${un&&A==='cur'?`<span class="bdg">${fa(un)} دستور جدید</span>`:''}<button class="btn sm" data-a="logout">تعویض کاربر</button>
+<span class="chip c-t">👤 ${S.user.name} — ${RN[A]}</span>${un&&A==='cur'?`<span class="bdg">${fa(un)} دستور جدید</span>`:''}<span class="sub">${window.SYNC_ST==='on'?'🟢 همگام با سرور':window.SYNC_ST==='err'?'🔴 خطای اتصال':'⚪ محلی'}</span><button class="btn sm" data-a="logout">تعویض کاربر</button>
 <button class="btn sm ${S.view==='comp'?'p':''}" data-a="view">${S.view==='comp'?'بازگشت به تخت‌ها':'استاندارد و انطباق'}</button><span class="sub">زمان شبیه‌سازی: +${fa(S.sim/60)} ساعت</span><button class="btn sm" data-a="notif">${window.Notification&&Notification.permission==='granted'?'🔔 اعلان فعال':'فعال‌سازی اعلان'}</button><button class="btn sm" data-a="adv">⏩ ۲ ساعت جلو</button><span style="flex:1"></span><button class="btn d sm" data-a="inj">تزریق خطای مخفی</button><button class="btn sm" data-a="reset">ریست دمو</button></div>
 <div class="ban">نسخه دموی آموزشی و شبیه‌سازی — جایگزین HIS یا تصمیم بالینی نیست</div>
 ${rbac()}<div class="wrap"><main>${main}</main><aside>${A==='nxt'||A==='sup'?panel():''}<div class="card"><h3>تاریخچه (Audit Trail، فقط‌افزودنی) · شیفت ${S.shift}</h3><div class="log">${S.log.length?S.log.map(l=>`<div><time>${l.t}</time>${ch('#'+fa(l.id),'t')}<b>${l.w}:</b> ${l.x}${l.fx?ch('اصلاحیه','a'):''} ${S.role==='sup'||S.role==='adm'?`<button class="btn sm" data-a="fix" data-i="${l.id}">اصلاح</button>`:''}</div>`).join(''):'<span class="sub">هنوز رویدادی نیست</span>'}</div></div></aside></div>${modal()}`}
@@ -228,4 +230,4 @@ else if(a==='dual'){S.dual=t.checked?1:0;render()}else if(a==='exc'){S.exc=t.che
 document.addEventListener('input',e=>{const t=e.target;if(t.id!=='fm'&&t.id!=='fp')return;const L=t.id==='fm'?DR:PR,r=find2(L,t.value);document.getElementById(t.id==='fm'?'sr':'sr2').innerHTML=r.map(x=>`<div class="ln" style="cursor:pointer" data-a="pick" data-t="${t.id}" data-i="${L.indexOf(x)}"><span>${x.l}${x.b?' · '+x.b:''}${x.g?' · '+x.g:''}</span><span class="sub">${x.c||''}</span></div>`).join('')||(t.value?'<div class="sub">در فهرست نبود — همین متن به‌عنوان نام ثبت می‌شود</div>':'')});
 render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-</script></body></html>
+</script><script type="module" src="./sync.js"></script></body></html>
