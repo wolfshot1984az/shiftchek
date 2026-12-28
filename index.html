@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <title>شیفت‌چک (ShiftCheck)</title>
@@ -285,4 +284,3 @@ render();
 setInterval(()=>{const busy=!S.user||S.hv||S.modal||S.adm||S.lm||S.ver||S.why||S.guard!==null||S.fix!==null||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'');if(!busy&&![...document.querySelectorAll('[id^=nx]')].some(e=>e.value)){noSave=1;try{render()}finally{noSave=0}}},60000);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 </script><script type="module" src="./sync.js"></script></body></html>
-
