@@ -1,7 +1,7 @@
 // همگام‌سازی لحظه‌ای با Firebase (Anonymous Auth + یک سند Firestore). بدون تنظیمات معتبر، اپ محلی کار می‌کند.
 // ادغام سه‌طرفه: ثبت‌های هم‌زمان دو دستگاه روی هم نوشته نمی‌شوند
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),obj=x=>x&&typeof x==='object';
-const key=x=>!obj(x)?JSON.stringify(x):x.id!==undefined?'i'+x.id:x.ts?'s'+x.ts+x.w:x.n!==undefined?'n'+x.n:x.msg!==undefined?'m'+x.b+x.msg:JSON.stringify(x);
+const key=x=>!obj(x)?JSON.stringify(x):x.id!==undefined?'i'+x.id:x.mid!==undefined?'m'+x.mid:x.ts?'s'+x.ts+x.w:x.n!==undefined?'n'+x.n:x.msg!==undefined?'m'+x.b+x.msg:JSON.stringify(x);
 const map=a=>{const m=new Map,c={};for(const x of a){const k=key(x);c[k]=(c[k]||0)+1;m.set(k+'#'+c[k],x)}return m};
 function merge(b,l,r){if(eq(l,b)||eq(l,r))return r;if(eq(r,b))return l;
  if(Array.isArray(l)&&Array.isArray(r)){if([...l,...r].every(x=>!obj(x))&&l.length===r.length&&(b||[]).length===l.length)return l.map((x,i)=>merge((b||[])[i],x,r[i]));
