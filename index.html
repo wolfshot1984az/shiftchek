@@ -3,7 +3,7 @@
 <title>شیفت‌چک (ShiftCheck)</title>
 <meta name="claude:search" content="دموی تعاملی فارسی تحویل شیفت پرستاری: کاردکس و MAR زنده، دستور پزشک با اعلان به پرستار مسئول، شمارش معکوس خطوط و پانسمان، علائم حیاتی و جذب و دفع، حالت آموزشی. مشابه داشبورد ایمنی بیمار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="icon" href="data:,"><meta name="theme-color" content="#2f6f8f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef3f5;--card:#fff;--tx:#0f2a33;--mu:#5b7580;--bd:#d5e0e5;--pri:#0f766e;--pl:#ccfbf1;--r:#b91c1c;--rl:#fee2e2;--a:#92400e;--al:#fef3c7;--g:#166534;--gl:#dcfce7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1a20;--card:#12272f;--tx:#e6f1f4;--mu:#93aab3;--bd:#27424c;--pri:#2dd4bf;--pl:#134e4a;--r:#fca5a5;--rl:#4c1d1d;--a:#fcd34d;--al:#4a3510;--g:#86efac;--gl:#14391f}}
@@ -37,6 +37,66 @@ details{border-top:1px solid var(--bd);margin-top:6px;padding-top:4px}summary{cu
 .tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px}.tr.f{background:var(--al)}
 #toast{position:fixed;top:10px;left:10px;z-index:20;display:flex;flex-direction:column;gap:6px}#toast div{background:var(--pri);color:#fff;padding:9px 14px;border-radius:10px;box-shadow:0 4px 14px #0004}
 .md:has([name=lr][value=doc]:checked) .lc,.md:has([name=lr][value=sup]:checked) .lc,.md:has([name=lr][value=adm]:checked) .lc{display:none}
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1f2a37;--mu:#6b7887;--bd:#e4e8ee;--pri:#2f6f8f;--pl:#e8f1f5;--r:#b4453c;--rl:#fbeeec;--a:#8a5a12;--al:#fbf3e3;--g:#3d7a55;--gl:#ecf5ef;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12171d;--card:#1a212a;--tx:#dde4ec;--mu:#8f9cab;--bd:#2a3440;--pri:#7fb8d4;--pl:#223644;--r:#eba49c;--rl:#3a2423;--a:#e3c07c;--al:#352c1b;--g:#96cbaa;--gl:#1d3127;--on:#0f1a22;color-scheme:dark}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p,:root:not([data-theme=light]) .pills input:checked+span,:root:not([data-theme=light]) .pills button.p{color:var(--on)}:root:not([data-theme=light]) #toast div{color:#062b2a}}
+body{font-size:14.5px;line-height:1.75;overflow-x:hidden}
+button,select,input{font:inherit}
+.btn,select,input[type=text],input[type=time]{border-radius:10px;padding:7px 13px;background:var(--card);border:1px solid var(--bd)}
+.btn.p,.pills input:checked+span{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.btn.d{color:var(--r);border-color:var(--bd)}
+.btn.sm{padding:4px 11px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.top{padding:10px 20px;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-wrap:wrap}
+.logo{font-size:17px;color:var(--tx)}
+.grow{flex:1}
+.menu{position:relative;border:0;margin:0;padding:0}
+.menu>summary{list-style:none;border:1px solid var(--bd);border-radius:10px;padding:4px 14px}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;inset-inline-start:0;top:110%;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:210px;box-shadow:0 12px 30px #0002;z-index:8}
+.menu>div .btn{text-align:right}
+.shell{max-width:1180px;margin:auto;padding:20px;min-width:0}
+.bar1{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.cols main,.cols>div{min-width:0}
+.plist{display:flex;flex-direction:column;gap:8px;min-width:0}
+.plist button{text-align:right;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:11px 14px;display:flex;gap:12px;align-items:center;min-width:0;width:100%}
+.plist button.on{border-color:var(--pri);background:var(--pl)}
+.plist .no{font-size:20px;font-weight:800;min-width:40px}
+.plist small{display:block;color:var(--mu);font-size:12px}
+.dot{width:9px;height:9px;border-radius:9px;margin-inline-start:auto;flex:none;background:var(--g)}
+.dot.a{background:#d19a32}.dot.r{background:#cc574c}
+.card{border-radius:16px;padding:18px 20px;margin-bottom:14px;min-width:0}
+.patient-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.patient-state{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hd h2{margin:0;font-size:19px}
+.hd>.sub{margin-top:4px}
+.ph h2{margin:0;font-size:19px}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-weight:600;font-size:11.5px;padding:1px 10px;margin:0}
+.al{background:var(--rl);color:var(--r);font-size:13px;padding:7px 12px;border-radius:10px;font-weight:700}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:14px 0 6px;overflow-x:auto;overscroll-behavior-inline:contain}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--mu);white-space:nowrap;flex:none}
+.tabs button.on{color:var(--pri);border-color:var(--pri);font-weight:800}
+.med{border-top:0;border-bottom:1px solid var(--bd);padding:14px 0}
+.med:last-child{border:0}
+.med details,.med details summary{border:0;margin:0;font-weight:400;font-size:12.5px;color:var(--mu)}
+.ln{border-bottom:1px solid var(--bd);padding:10px 0;align-items:center;flex-wrap:wrap;min-width:0}
+.ln>span:first-child{min-width:0;overflow-wrap:anywhere}
+.warn{border-radius:10px;padding:7px 12px}
+.dcbox{border-color:var(--bd)}
+.vg div{padding:10px;border-radius:12px;text-align:center;font-size:13px}
+.aud{border:0;margin-top:4px}
+.aud summary{color:var(--mu);font-weight:600}
+.aud[open]{border:1px solid var(--bd)}
+.log{max-height:340px;overflow:auto;font-size:12px}
+.log div{overflow-wrap:anywhere}
+.md{border-radius:18px;padding:20px}
+.ov{background:#0f172a80}
+.acts>*{min-width:0}
+.acts input[type=text]{flex:1}
+@media(max-width:760px){.shell{padding:12px}.cols{grid-template-columns:minmax(0,1fr)}.plist{flex-direction:row;overflow-x:auto;padding-bottom:4px;overscroll-behavior-inline:contain}.plist button{min-width:210px;width:210px}.top{padding:9px 12px}.card{padding:16px}.tabs{margin-top:12px}.patient-top{flex-wrap:wrap}}
+@media(max-width:420px){.top{gap:7px}.shell{padding:10px}.card{padding:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.tr{grid-template-columns:1fr 1fr;gap:5px}.vg{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}}
 </style></head><body><div id="app"></div><div id="toast"></div><script src="./drugs.js"></script><script src="./firebase-config.js"></script>
 <script>
 const M=(n,kd,od,rt,ty,at,x={})=>({n,kd,od,rt,ty,at,st:'',hr:0,hold:0,lasa:'',why:'',...x});
@@ -54,8 +114,8 @@ const base=()=>[
  ln:[['CVC ژوگولار','تریپل‌لومن · بدون ترشح',1500],['NGT','۱۴Fr · خروجی ۱۰۰ml',300],['میکروست','نرمال‌سالین',-30]],
  v:{sys:100,dia:60,hr:112,rr:26,t:38.4,spo2:90,gcs:14,pain:2,bs:110},io:{i:600,o:1100},labs:['ABG (در انتظار)','کشت خلط'],cl:[0,0,0]}];
 const init=()=>base().map(b=>({ip:{sev:'',cont:'',rb:0},rc:[0,0,0],lock:0,nt:b.id==='۱۰۸'?[{b:'۱۰۵',sh:'شب',t:'۰۲:۱۰',w:'پرستار ث',x:'قند خون ۲۶۸ ثبت و انسولین اجرا شد',ab:1}]:[],...b}));
-const S={n:0,pick:{},adm:0,lm:null,om:null,user:null,last:{},view:'main',dual:1,exc:0,sb:0,nm:[],fix:null,ver:null,rec:'ویزیت فوری بیمار',shift:'صبح',role:'doc',beds:init(),sim:0,t0:Date.now(),hs:{},log:[],ord:[],open:{},acc:{},guard:null,why:null,modal:0,tr:null,tt:null,N:'پرستار الف (مسئول بخش)'};
-try{const L=JSON.parse(localStorage.getItem('sc-v4')||'null');if(L)Object.assign(S,L);const A=JSON.parse(sessionStorage.getItem('sc-sess')||'null');if(A){S.user=A.user;S.role=A.role;S.srole=A.srole;S.code=A.code}const Z=JSON.parse(localStorage.getItem('sc-last')||'null');if(Z)S.last=Z}catch(e){}
+const S={n:0,pick:{},adm:0,lm:null,om:null,user:null,last:{},view:'main',sel:0,tab:'m',dual:1,exc:0,sb:0,nm:[],fix:null,ver:null,rec:'ویزیت فوری بیمار',shift:'صبح',role:'doc',beds:init(),sim:0,t0:Date.now(),hs:{},log:[],ord:[],open:{},acc:{},guard:null,why:null,modal:0,tr:null,tt:null,N:'پرستار الف (مسئول بخش)'};
+try{const L=JSON.parse(localStorage.getItem('sc-v4')||'null');if(L)Object.assign(S,L);const UI=JSON.parse(localStorage.getItem('sc-ui')||'null');if(UI)Object.assign(S,{sel:UI.sel,tab:UI.tab});const A=JSON.parse(sessionStorage.getItem('sc-sess')||'null');if(A){S.user=A.user;S.role=A.role;S.srole=A.srole;S.code=A.code}const Z=JSON.parse(localStorage.getItem('sc-last')||'null');if(Z)S.last=Z}catch(e){}
 const fa=n=>(+n).toLocaleString('fa-IR'),TZ='Asia/Tehran',tm=()=>new Date().toLocaleTimeString('fa-IR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}),now=()=>S.sim+Math.floor((Date.now()-S.t0)/60000),due=m=>new Date(Date.now()+(m-now())*60000).toLocaleString('fa-IR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 const RN={doc:'پزشک',cur:'پرستار جاری',nxt:'شیفت بعد',sup:'سوپروایزر / آموزش',adm:'ادمین'};
 const lg=(w,x)=>S.log.unshift({id:++S.n,t:tm(),w,x}),ch=(t,c)=>`<span class="chip c-${c}">${t}</span>`;
@@ -82,11 +142,11 @@ const PL=['ثبت دستور','ثبت اجرا (MAR)','تحویل گرفتن','�
 const rbac=()=>`<div class="sub" style="padding:4px 14px">🔐 RBAC — ${RN[S.role]}: ${PL.filter((p,i)=>PM[S.role][i]).join(' · ')}</div>`;
 function kpi2(){const B=S.beds,hc=Math.round(B.filter((b,i)=>S.acc[i]&&b.ip.rb).length/B.length*100),k=(v,l,f)=>`<div class="card kpi"><b>${v}</b>${l}<div class="sub">${f}</div></div>`;
 return `<div class="card"><h3>شاخص‌های استاندارد ${ch('داده شبیه‌سازی‌شده','a')}</h3><div class="kpis">${k(fa(hc)+'٪','تکمیل تحویل ساختاریافته (I-PASS)','تحویل‌های دارای I-PASS و read-back ÷ کل تخت‌ها (زنده)')}${k('۲٫۱ دقیقه','Time-to-Ack دستور پرخطر','ارسال دستور تا «دیدم/دریافت شد»')}${k('۹۱٪','کشف مغایرت پیش از اجرا','مغایرت‌های کشف‌شده قبل از تزریق ÷ کل')}${k('۱۴','نوبت معوقه جلوگیری‌شده','اعلان پیش از سررسید')}${k(fa(S.nm.length),'خطای نزدیک‌به‌وقوع','ناشناس، بدون نام (زنده)')}</div></div>`}
-function comp(){const B=S.beds,bi=mine(+S.sb)?+S.sb:Math.max(0,B.findIndex((b,i)=>mine(i))),sb=B[bi],r=nws(sb.v),tr=tier(r);
+function comp(){const B=S.beds,assigned=B.map((b,i)=>i).filter(i=>mine(i));if(!assigned.length)return '<div class="card">هنوز بیماری به کد شما داده نشده است.</div>';const bi=assigned.includes(+S.sb)?+S.sb:assigned[0],sb=B[bi],r=nws(sb.v),tr=tier(r);
 const sbar=`S: تخت ${sb.id}، NEWS2 ${fa(r.s)}؛ فشار ${fa(sb.v.sys)}/${fa(sb.v.dia)}، ضربان ${fa(sb.v.hr)}، تنفس ${fa(sb.v.rr)}، دما ${fa(sb.v.t)}، SpO2 ${fa(sb.v.spo2)}٪، GCS ${fa(sb.v.gcs)}\nB: ${fa(sb.age)} ساله، ${sb.dx}، حساسیت: ${sb.al||'ندارد'}، کد ${sb.code}\nA: ${tr[0]}\nR: ${S.rec}`;
 const T=['کمبود/ناقص بودن اطلاعات','وقفه و حواس‌پرتی','داروهای مشابه (LASA)','بار کاری و نیروی انسانی','ارتباط/تحویل ناکافی','ابزار یا کاردکس'];
 return `<div class="card"><button class="btn p" data-a="pdf">⬇ دانلود گزارش PDF</button></div><div class="card"><h3>استاندارد و انطباق ${ch('داده شبیه‌سازی‌شده','a')}</h3>
-${sec('c1','SBAR — ارتقای وضعیت به پزشک',`<select data-s="sb">${B.map((b,i)=>`<option value="${i}" ${i===bi?'selected':''}>تخت ${b.id}</option>`).join('')}</select> <select data-s="rec">${['ویزیت فوری بیمار','بازبینی دستورات دارویی','درخواست آزمایش/ABG','افزایش دفعات پایش'].map(x=>`<option ${x===S.rec?'selected':''}>${x}</option>`).join('')}</select><pre style="white-space:pre-wrap;font-family:inherit;background:var(--bg);padding:8px;border-radius:8px">${sbar}</pre><button class="btn p sm" data-a="sbl">ثبت ارسال در تاریخچه</button>`,1)}
+${sec('c1','SBAR — ارتقای وضعیت به پزشک',`<select data-s="sb">${B.map((b,i)=>mine(i)?`<option value="${i}" ${i===bi?'selected':''}>تخت ${b.id}</option>`:'').join('')}</select> <select data-s="rec">${['ویزیت فوری بیمار','بازبینی دستورات دارویی','درخواست آزمایش/ABG','افزایش دفعات پایش'].map(x=>`<option ${x===S.rec?'selected':''}>${x}</option>`).join('')}</select><pre style="white-space:pre-wrap;font-family:inherit;background:var(--bg);padding:8px;border-radius:8px">${sbar}</pre><button class="btn p sm" data-a="sbl">ثبت ارسال در تاریخچه</button>`,1)}
 ${sec('c2','NEWS2 تخت‌ها',B.filter((b,i)=>mine(i)).map(b=>`<div class="ln"><span>تخت ${b.id}</span><span>${nw(b)} ${tier(nws(b.v))[0]}</span></div>`).join(''),1)}
 ${sec('vh','تاریخچه‌ی علائم حیاتی',vhUI(),1)}
 ${sec('c4','ایمنی بیمار و فرهنگ عادلانه',`<div class="sub">تأیید دو شناسه قبل از اجرای دارو (پنجره تأیید) فعال است.</div><select id="nmt">${T.map(x=>`<option>${x}</option>`).join('')}</select> <input type="text" id="nmn" placeholder="توضیح کوتاه (بدون نام افراد)"> <button class="btn p sm" data-a="nm">ثبت خطای نزدیک‌به‌وقوع</button><div class="sub">غیرتنبیهی: فقط برچسب علت ریشه‌ای، بدون نام. ثبت‌شده: ${fa(S.nm.length)}</div>`)}
@@ -94,7 +154,7 @@ ${sec('c5','RBAC و Audit',`<div style="overflow-x:auto"><table style="border-co
 ${sec('c6','معماری اتصال (FHIR / HL7-ready)',`<div class="sub">نگاشت پیشنهادی: Patient · Encounter · AllergyIntolerance · MedicationRequest (دستور) · MedicationAdministration (MAR) · Observation (علائم حیاتی/I&O) · Communication (SBAR) · AuditEvent/Provenance (تاریخچه). پیام‌های HL7 v2: ADT، ORM، ORU. احراز هویت SMART on FHIR/OAuth2، رمزنگاری TLS، مجوز بر پایه نقش. این دمو هیچ اتصال واقعی ندارد.</div>`)}</div>`}
 const pn=s=>parseFloat((s||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
 const SH=['beds','ord','log','n','acc','sim','t0','nm','N','hs','sshift','bk','lastBk'];let noSave=0;
-const save=()=>{if(noSave)return;try{const o={};SH.forEach(k=>o[k]=S[k]);localStorage.setItem('sc-v4',JSON.stringify(o));window.SYNC&&window.SYNC.push(o);sessionStorage.setItem('sc-sess',JSON.stringify({user:S.user,role:S.role,srole:S.srole,code:S.code}));localStorage.setItem('sc-last',JSON.stringify(S.last))}catch(e){}};
+const save=()=>{if(noSave)return;try{const o={};SH.forEach(k=>o[k]=S[k]);localStorage.setItem('sc-v4',JSON.stringify(o));localStorage.setItem('sc-ui',JSON.stringify({sel:S.sel,tab:S.tab}));window.SYNC&&window.SYNC.push(o);sessionStorage.setItem('sc-sess',JSON.stringify({user:S.user,role:S.role,srole:S.srole,code:S.code}));localStorage.setItem('sc-last',JSON.stringify(S.last))}catch(e){}};
 function applyRemote(L){try{const add=L.ord.length-S.ord.length,nb=L.beds.length-S.beds.length;SH.forEach(k=>{if(L[k]!==undefined)S[k]=L[k]});if(!S.user)return;
 if(S.role==='cur'){if(add>0)L.ord.slice(0,add).forEach(o=>mine(o.b)&&toast('🔔 دستور جدید برای شما — تخت '+S.beds[o.b].id+': '+o.msg));if(nb>0&&mine(S.beds.length-1))toast('🔔 بیمار جدید پذیرش شد — تخت '+S.beds[S.beds.length-1].id)}
 const busy=S.hv||S.om||S.modal||S.adm||S.lm||S.ver||S.why||S.guard!==null||S.fix!==null||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||'');if(!busy){noSave=1;try{render()}finally{noSave=0}}}catch(x){}}
@@ -131,9 +191,10 @@ const medicationBlockReason=m=>!m?'دارو پیدا نشد':m.hold||m.st==='x'|
 const crit=(b,m)=>m.hr||m.urg==='پرخطر';
 const warns=v=>({sys:v.sys<90||v.sys>160,hr:v.hr<50||v.hr>110,rr:v.rr<10||v.rr>24,t:v.t<36||v.t>38,spo2:v.spo2<92,gcs:v.gcs<14,pain:v.pain>=7,bs:v.bs<70||v.bs>250});
 const bedState=(b,i)=>{const is=b.m.flatMap(m=>issues(b,m).map(x=>({m,x}))),uo=S.ord.filter(o=>o.b===i&&!o.ack),cu=is.filter(z=>z.m.hr||z.x.includes('معوق')&&z.m.hr).length+uo.filter(o=>o.urg!=='عادی').length;return{is,uo,cu}};
-function patient(b){return `<div class="hd"><b style="font-size:16px">تخت ${b.id}</b> · ${b.nm} · ${fa(b.age)} ساله · ${fa(b.wt)} kg<div class="sub">تشخیص: ${b.dx} · پزشک معالج: ${b.dr}</div>
+const risk=(b,i)=>{const s=bedState(b,i),t=tier(nws(b.v))[1];return t==='r'||s.cu?'r':t==='a'||s.is.length||s.uo.length?'a':''};
+function patient(b){return `<header class="hd"><h2>تخت ${b.id}، ${b.nm}</h2><div class="sub">${fa(b.age)} ساله · ${fa(b.wt)} کیلوگرم · تشخیص: ${b.dx} · پزشک معالج: ${b.dr}</div>
 ${b.arr?`<div class="sub">${b.sex} · ورود ${b.arr} از ${b.from} · ${b.avpu} · شکایت: ${b.cc||'—'} · گروه خون: ${b.bg} · همراه: ${b.comp||'—'} · وسایل: ${b.bel||'—'} · دستبند: ${b.band?'✔':'✘'}</div>`:''}${b.nv?ch('علائم حیاتی بدو ورود کامل ثبت نشده — اعداد پیش‌فرض‌اند','r'):''}
-${b.al?`<div class="al">⚠ حساسیت دارویی: ${b.al}</div>`:''}${ch(b.diet==='NPO'?'NPO':'رژیم: '+b.diet,b.diet==='NPO'?'r':'t')}${b.fall?ch('خطر سقوط','a'):''}${ch('Braden '+fa(b.br)+(b.br<=15?' (خطر زخم بستر)':''),b.br<=15?'a':'g')}${b.iso?ch('ایزولاسیون '+b.iso,'a'):''}${ch('کد: '+b.code,b.code==='DNR'?'r':'g')}</div>`}
+<div class="flags">${ch(b.diet==='NPO'?'NPO':'رژیم: '+b.diet,b.diet==='NPO'?'r':'t')}${b.fall?ch('خطر سقوط','a'):''}${ch('Braden '+fa(b.br)+(b.br<=15?' (خطر زخم بستر)':''),b.br<=15?'a':'g')}${b.iso?ch('ایزولاسیون '+b.iso,'a'):''}${ch('کد: '+b.code,b.code==='DNR'?'r':'g')}</div>${b.al?`<div class="al">⚠ حساسیت دارویی: ${b.al}</div>`:''}</header>`}
 function mar(b,bi){return b.m.map((m,i)=>{const is=issues(b,m),t=m.at-now(),mismatch=!m.hold&&m.st!=='x'&&m.od!=='—'&&m.kd!==m.od,blocked=!canExecuteMedication(m);
 const st=m.st==='d'?ch('انجام شد','g'):m.st==='x'?ch('عدم اجرا: '+m.why,'a'):m.hold||m.od==='—'?ch('دستور قطع / Hold','a'):m.ty==='PRN'?ch('PRN','t'):t<0?ch(cd(t),'r'):t<=60?ch('نزدیک نوبت '+cd(t),'a'):ch('نوبت '+cd(t),'g');
 return `<div class="med"><div class="mh"><span><b>${m.n}</b>${m.code?` <span class="sub">${m.code}</span>`:''} ${m.od==='—'?'(قطع)':m.od} · ${m.rt} · ${ch(m.ty,m.ty==='STAT'?'r':'t')}${m.hr?ch('پرخطر','r'):''}${m.lasa?ch(m.lasa,'a'):''}</span>${st}</div>
@@ -152,9 +213,12 @@ ${b.hn?`<div class="warn" style="background:var(--al);color:var(--a)">📝 یا�
 <div>و) چک‌لیست مراقبت:${CL.map((c,j)=>`<label class="ck"><input type="checkbox" data-a="cl" data-b="${bi}" data-i="${j}" ${b.cl[j]?'checked':''}> ${c}</label>`).join('')}</div>
 ${b.prev&&b.prev.length?`<details><summary>گزارش شیفت قبل</summary>${b.prev.map(l=>`<div class="sub">${l.t} · ${l.w}: ${l.x}</div>`).join('')}</details>`:''}`}
 const sec=(k,t,body,def)=>`<details data-k="${k}" ${(S.open[k]??def)?'open':''}><summary>${t}</summary>${body}</details>`;
-function bedCard(b,i){const s=bedState(b,i);return `<div class="card"><div style="float:left">${s.is.length?ch(fa(s.is.length)+' مغایرت','r'):ch('بدون مغایرت','g')}${nw(b)}</div>${patient(b)}
-${sec('m'+i,'کاردکس / MAR',mar(b,i),1)}${dcUI(b,i)}${sec('s'+i,'سرم‌ها'+(b.iv&&b.iv.length?' ('+fa(b.iv.length)+')':''),ivUI(b,i),S.role==='doc')}
-${sec('l'+i,'خطوط، سرم و پانسمان',lines(b,i)+(S.role==='cur'?`<button class="btn sm p" data-a="ladd" data-b="${i}">＋ افزودن خط/لوله/پانسمان</button>`:''),S.role==='doc')}${sec('v'+i,'علائم حیاتی و I&O',vit(b,i),S.role==='doc')}${S.role==='nxt'?sec('h'+i,'تحویل شیفت',hand(b,i),1):''}${S.role==='cur'||S.role==='nxt'?sec('n'+i,'گزارش پرستاری (پیش‌نویس خودکار)',noteUI(b,i),S.role==='cur'):''}</div>`}
+function patientIndex(){const available=S.beds.map((b,i)=>i).filter(i=>mine(i));if(!available.length){S.sel=-1;return-1}if(!available.includes(+S.sel))S.sel=available[0];return+S.sel}
+function plist(){return `<nav class="plist" aria-label="فهرست بیماران">${S.beds.map((b,i)=>{if(!mine(i))return'';const x=bedState(b,i),n=x.is.length+x.uo.length;return `<button type="button" class="${i===patientIndex()?'on':''}" data-a="selb" data-b="${i}" aria-current="${i===patientIndex()?'true':'false'}"><span class="no">${b.id}</span><span>${b.dx}<small>${n?fa(n)+' مورد باز':'بدون مورد باز'} · NEWS2 ${fa(nws(b.v).s)}</small></span><i class="dot ${risk(b,i)}" aria-hidden="true"></i></button>`}).join('')}</nav>`}
+function bedCard(b,i){const s=bedState(b,i),R=S.role,T=[['m','کاردکس',mar(b,i)],['s','سرم‌ها',ivUI(b,i)||'<p class="sub">سرمی ثبت نشده است.</p>'],['l','خطوط و پانسمان',lines(b,i)+(R==='cur'?`<div class="acts"><button class="btn sm p" data-a="ladd" data-b="${i}">＋ افزودن خط/لوله/پانسمان</button></div>`:'')],['v','علائم و I&O',vit(b,i)]];
+if(R==='nxt')T.push(['h','تحویل شیفت',hand(b,i)]);if(R==='cur'||R==='nxt')T.push(['n','گزارش پرستاری',noteUI(b,i)]);if(R==='doc'||b.dc)T.push(['d','ترخیص / انتقال',dcUI(b,i)]);
+if(!T.some(x=>x[0]===S.tab))S.tab=T[0][0];const current=T.find(x=>x[0]===S.tab);
+return `<article class="card ph"><div class="patient-top">${patient(b)}<div class="patient-state">${s.is.length?ch(fa(s.is.length)+' مغایرت','r'):ch('بدون مغایرت','g')}${nw(b)}</div></div><div class="tabs" role="tablist" aria-label="بخش‌های پرونده">${T.map(x=>`<button type="button" role="tab" aria-selected="${x===current?'true':'false'}" class="${x===current?'on':''}" data-a="tab" data-i="${x[0]}">${x[1]}</button>`).join('')}</div><section role="tabpanel">${current[2]}</section></article>`}
 function ordRow(o,oi){const act=S.role==='cur'&&!o.ack?`<div class="acts">${o.seen?'':`<button class="btn sm" data-a="seen" data-i="${oi}">دیدم / دریافت شد</button>`}<button class="btn sm p" data-a="oack" data-i="${oi}">${o.proc?'انجام شد — ثبت مشخصات':'اجرا و تطبیق شد'}</button><button class="btn sm d" data-a="oflag" data-i="${oi}">مغایرت</button></div>`:'';
 return `<div class="med"><b>تخت ${beds()[o.b].id}</b> · ${o.msg} ${o.urg!=='عادی'?ch(o.urg,'r'):''}${o.ack?ch('اجرا و تطبیق شد','g'):o.flag?ch('مغایرت','r'):o.seen?ch('دیده شد','a'):ch('خوانده‌نشده','r')}${act}</div>`}
 const beds=()=>S.beds;
@@ -216,18 +280,28 @@ function pdf(t,h){const w=window.open('','_blank');if(!w){toast('اجازه‌ی
 function topHand(){if(!SN[S.srole]||!S.handed||SN[S.srole]!==nxtSh(S.shift))return'';return `<button class="btn p" data-a="hv" style="width:100%;margin-bottom:10px">📋 شیفت را تحویل گرفتم — دیدن گزارش</button>`+(S.hv?`<div class="ov"><div class="md" style="max-height:90vh;overflow:auto"><h3>گزارش شیفت ${S.shift}</h3><div class="sub">${S.handed.by} · ${S.handed.t}</div>${S.beds.map((b,i)=>{if(!mine(i))return'';const x=bedState(b,i);return (x.is.length+x.uo.length?ch(fa(x.is.length+x.uo.length)+' مورد باز','r'):'')+bedRep(b)}).join('')}<div class="acts"><button class="btn p" data-a="take">✅ خواندم و چک شد</button><button class="btn" data-a="hvx">بستن</button></div></div></div>`:'')}
 function auto(){if(S.log.length&&Date.now()-(S.lastBk||0)>864e5){S.bk=[{d:tfa()+' '+tm(),l:S.log.slice(0,150)},...(S.bk||[])].slice(0,7);S.lastBk=Date.now()}
 S.beds.forEach(b=>b.m.forEach(m=>{if(m.st==='d'&&m.ev){m.last=tm();do m.at+=m.ev*60;while(m.at<=now());m.st=''}}))}
-function render(){const modalFields=[...document.querySelectorAll('#app .ov .md input, #app .ov .md select, #app .ov .md textarea')].map(e=>({id:e.id,name:e.name,type:e.type,value:e.value,checked:e.checked}));eff();auto();save();if(!S.user){document.getElementById('app').innerHTML=loginUI();return}const A=S.role,un=S.ord.filter(o=>!o.seen&&mine(o.b)).length;
-const inbox=(A==='cur'||A==='doc')&&S.ord.some(o=>mine(o.b))?`<div class="card"><h3>دستورهای پزشک — ارسال‌شده به ${S.N}</h3>${S.ord.map((o,i)=>mine(o.b)?ordRow(o,i):'').join('')}</div>`:'';
-const main1=(A==='doc'?`<button class="btn p" style="margin-bottom:10px" data-a="om">＋ ثبت دستور جدید</button>`:'')+(A==='doc'||A==='cur'?`<button class="btn" style="margin-bottom:10px;margin-inline-start:6px" data-a="adm">＋ پذیرش بیمار جدید</button>`:'')+inbox+(A==='sup'?dcSup()+assignUI()+`<div class="card"><h3>پشتیبان روزانه‌ی تاریخچه</h3>${(S.bk||[]).map((k,i)=>`<button class="btn sm" data-a="bkpdf" data-i="${i}">⬇ ${k.d}</button>`).join(' ')||'هنوز پشتیبانی نیست'}</div>`+kpi2():'')+`${topHand()}<div class="beds">${S.beds.map((b,i)=>mine(i)?bedCard(b,i):'').join('')||'<div class="card">هنوز بیماری به کد شما داده نشده است.</div>'}</div>`+handBar();
-const main=S.view==='comp'?comp():main1;document.getElementById('app').innerHTML=`<div class="top"><span class="logo">⚕ شیفت‌چک</span><select data-s="shift" disabled>${['صبح','عصر','شب'].map(x=>`<option ${x==S.shift?'selected':''}>${x}</option>`).join('')}</select>
-<span class="chip c-t">👤 ${S.user.name} — ${LR[S.srole]||RN[A]}${SN[S.srole]?' · کد '+S.code:''}</span>${un&&A==='cur'?`<span class="bdg">${fa(un)} دستور جدید</span>`:''}<span class="sub">${window.SYNC_ST==='on'?'🟢 همگام با سرور':window.SYNC_ST==='err'?'🔴 خطای اتصال':'⚪ محلی'}</span><button class="btn sm" data-a="logout">تعویض کاربر</button>
-<button class="btn sm ${S.view==='comp'?'p':''}" data-a="view">${S.view==='comp'?'بازگشت به تخت‌ها':'استاندارد و انطباق'}</button><span class="sub">🕒 تهران ${tm()} · جلو بردن آزمایشی: +${fa(S.sim/60)} ساعت</span><button class="btn sm" data-a="notif">${window.Notification&&Notification.permission==='granted'?'🔔 اعلان فعال':'فعال‌سازی اعلان'}</button><button class="btn sm" data-a="adv">⏩ ۲ ساعت جلو</button><span style="flex:1"></span><button class="btn d sm" data-a="inj">تزریق خطای مخفی</button><button class="btn sm" data-a="reset">ریست دمو</button></div>
-
-${rbac()}<div class="wrap"><main>${main}</main><aside>${A==='nxt'||A==='sup'?panel():''}<div class="card"><h3>تاریخچه (Audit Trail، فقط‌افزودنی) · شیفت ${S.shift}</h3><div class="log">${S.log.length?S.log.filter(myLog).map(l=>`<div><time>${l.t}</time>${ch('#'+fa(l.id),'t')}<b>${l.w}:</b> ${l.x}${l.fx?ch('اصلاحیه','a'):''} ${S.role==='sup'||S.role==='adm'?`<button class="btn sm" data-a="fix" data-i="${l.id}">اصلاح</button>`:''}</div>`).join(''):'<span class="sub">هنوز رویدادی نیست</span>'}</div></div></aside></div>${modal()}`;modalFields.forEach(f=>{let e=f.id?document.getElementById(f.id):null;if(!e&&f.name&&f.type==='radio')e=[...document.querySelectorAll(`#app input[name="${f.name}"]`)].find(x=>x.value===f.value);if(e){if(f.type==='checkbox'||f.type==='radio')e.checked=f.checked;else e.value=f.value}})}
+function render(){
+const active=document.activeElement,focusId=active&&active.id,selection=active&&typeof active.selectionStart==='number'?[active.selectionStart,active.selectionEnd]:null;
+const modalFields=[...document.querySelectorAll('#app .ov .md input, #app .ov .md select, #app .ov .md textarea')].map(e=>({id:e.id,name:e.name,type:e.type,value:e.value,checked:e.checked}));
+eff();auto();const selected=patientIndex();save();if(!S.user){document.getElementById('app').innerHTML=loginUI();return}
+const A=S.role,un=S.ord.filter(o=>!o.seen&&mine(o.b)).length;
+const inbox=(A==='cur'||A==='doc')&&S.ord.some(o=>mine(o.b))?`<section class="card"><h3>دستورهای پزشک — ارسال‌شده به ${S.N}</h3>${S.ord.map((o,i)=>mine(o.b)?ordRow(o,i):'').join('')}</section>`:'';
+const quick=`<div class="bar1">${A==='doc'?'<button class="btn p" data-a="om">＋ ثبت دستور جدید</button>':''}${A==='doc'||A==='cur'?'<button class="btn" data-a="adm">＋ پذیرش بیمار جدید</button>':''}</div>`;
+const supervisor=A==='sup'?dcSup()+assignUI()+`<section class="card"><h3>پشتیبان روزانه‌ی تاریخچه</h3>${(S.bk||[]).map((k,i)=>`<button class="btn sm" data-a="bkpdf" data-i="${i}">⬇ ${k.d}</button>`).join(' ')||'هنوز پشتیبانی نیست'}</section>`+kpi2():'';
+const patients=selected<0?'<section class="card">هنوز بیماری به کد شما داده نشده است.</section>':`<div class="cols">${plist()}<div>${bedCard(S.beds[selected],selected)}</div></div>`;
+const main1=`${topHand()}${quick}${inbox}${supervisor}${A==='nxt'||A==='sup'?panel():''}${patients}${handBar()}`;
+const main=S.view==='comp'?rbac()+comp():main1;
+document.getElementById('app').innerHTML=`<header class="top"><span class="logo">⚕ شیفت‌چک</span><span class="chip c-t">شیفت ${S.shift}</span><span class="sub">${S.user.name} · ${LR[S.srole]||RN[A]}${SN[S.srole]?' · کد '+S.code:''}</span>${un&&A==='cur'?`<span class="bdg">${fa(un)} دستور جدید</span>`:''}<span class="grow"></span><span class="sub">🕒 تهران ${tm()}</span><span class="sub sync-state">${window.SYNC_ST==='on'?'🟢 همگام با سرور':window.SYNC_ST==='err'?'🔴 خطای اتصال':'⚪ محلی'}</span><details class="menu"><summary aria-label="باز کردن منو">⋯</summary><div><button class="btn sm" data-a="view">${S.view==='comp'?'بازگشت به بیماران':'استاندارد و انطباق'}</button><button class="btn sm" data-a="notif">${window.Notification&&Notification.permission==='granted'?'🔔 اعلان فعال':'فعال‌سازی اعلان'}</button><button class="btn sm" data-a="adv">دمو: ۲ ساعت جلو</button><button class="btn sm d" data-a="inj">دمو: تزریق خطای مخفی</button><button class="btn sm" data-a="reset">ریست دمو</button><button class="btn sm" data-a="logout">تعویض کاربر</button></div></details></header><div class="shell">${main}<details class="card aud" data-k="aud" ${S.open.aud?'open':''}><summary>تاریخچه (Audit Trail، فقط‌افزودنی) · شیفت ${S.shift}</summary><div class="log">${S.log.length?S.log.filter(myLog).map(l=>`<div><time>${l.t}</time>${ch('#'+fa(l.id),'t')} <b>${l.w}:</b> ${l.x}${l.fx?ch('اصلاحیه','a'):''} ${S.role==='sup'||S.role==='adm'?`<button class="btn sm" data-a="fix" data-i="${l.id}">اصلاح</button>`:''}</div>`).join(''):'<span class="sub">هنوز رویدادی نیست</span>'}</div></details></div>${modal()}`;
+modalFields.forEach(f=>{let e=f.id?document.getElementById(f.id):null;if(!e&&f.name&&f.type==='radio')e=[...document.querySelectorAll(`#app input[name="${f.name}"]`)].find(x=>x.value===f.value);if(e){if(f.type==='checkbox'||f.type==='radio')e.checked=f.checked;else e.value=f.value}});
+if(focusId){const next=document.getElementById(focusId);if(next){next.focus({preventScroll:true});if(selection&&typeof next.setSelectionRange==='function')next.setSelectionRange(...selection)}}
+}
 const V=id=>document.getElementById(id).value;
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)S.open[k]=e.target.open},true);
+document.addEventListener('click',e=>{const menu=document.querySelector('.menu');if(menu&&!menu.contains(e.target))menu.open=false});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||['checkbox','text','select-one'].includes(t.type))return;const a=t.dataset.a,d=t.dataset,b=S.beds[d.b];
-if(a==='role'){S.role=d.r}
+if(a==='selb'){S.sel=+d.b}
+else if(a==='tab'){S.tab=d.i}
+else if(a==='role'){S.role=d.r}
 else if(a==='done'){const m=S.beds[+d.b].m[+d.i];if(!canExecuteMedication(m)){toast(medicationBlockReason(m));return}S.ver={b:+d.b,i:+d.i}}
 else if(a==='reconcile'){const m=b.m[d.i];if(!m||m.hold||m.st==='x'||m.od==='—'||m.kd===m.od){toast(medicationBlockReason(m||{}));return}const old=m.kd;m.kd=m.od;note(+d.b,`${m.n}: کاردکس از ${old} با دستور ${m.od} تطبیق داده شد`,0);lg(S.user.name,`تخت ${b.id}: کاردکس ${m.n} با دستور پزشک تطبیق داده شد (${old} ← ${m.kd})`)}
 else if(a==='nog'){S.why={b:+d.b,i:+d.i};render();return}
