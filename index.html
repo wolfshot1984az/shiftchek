@@ -53,7 +53,7 @@ button,select,input{font:inherit}
 .menu{position:relative;border:0;margin:0;padding:0}
 .menu>summary{list-style:none;border:1px solid var(--bd);border-radius:10px;padding:4px 14px}
 .menu>summary::-webkit-details-marker{display:none}
-.menu>div{position:absolute;inset-inline-start:0;top:110%;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:210px;box-shadow:0 12px 30px #0002;z-index:8}
+.menu>div{position:absolute;left:0;right:auto;inset-inline-start:auto;top:110%;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:210px;max-width:calc(100vw - 24px);box-shadow:0 12px 30px #0002;z-index:8}
 .menu>div .btn{text-align:right}
 .shell{max-width:1180px;margin:auto;padding:20px;min-width:0}
 .bar1{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -285,7 +285,7 @@ const active=document.activeElement,focusId=active&&active.id,selection=active&&
 const modalFields=[...document.querySelectorAll('#app .ov .md input, #app .ov .md select, #app .ov .md textarea')].map(e=>({id:e.id,name:e.name,type:e.type,value:e.value,checked:e.checked}));
 eff();auto();const selected=patientIndex();save();if(!S.user){document.getElementById('app').innerHTML=loginUI();return}
 const A=S.role,un=S.ord.filter(o=>!o.seen&&mine(o.b)).length;
-const inbox=(A==='cur'||A==='doc')&&S.ord.some(o=>mine(o.b))?`<section class="card"><h3>دستورهای پزشک — ارسال‌شده به ${S.N}</h3>${S.ord.map((o,i)=>mine(o.b)?ordRow(o,i):'').join('')}</section>`:'';
+const inbox=(A==='cur'||A==='doc')&&S.ord.some(o=>mine(o.b))?`<section class="card"><h3>دستورهای پزشک — ارسال‌شده به ${S.N}</h3>${S.ord.map((o,i)=>mine(o.b)&&(!o.ack||o.flag)?ordRow(o,i):'').join('')}<details class="aud" data-k="completed-orders" ${S.open['completed-orders']?'open':''}><summary>دستورهای انجام‌شده (${fa(S.ord.filter(o=>mine(o.b)&&o.ack&&!o.flag).length)})</summary>${S.ord.map((o,i)=>mine(o.b)&&o.ack&&!o.flag?ordRow(o,i):'').join('')}</details></section>`:'';
 const quick=`<div class="bar1">${A==='doc'?'<button class="btn p" data-a="om">＋ ثبت دستور جدید</button>':''}${A==='doc'||A==='cur'?'<button class="btn" data-a="adm">＋ پذیرش بیمار جدید</button>':''}</div>`;
 const supervisor=A==='sup'?dcSup()+assignUI()+`<section class="card"><h3>پشتیبان روزانه‌ی تاریخچه</h3>${(S.bk||[]).map((k,i)=>`<button class="btn sm" data-a="bkpdf" data-i="${i}">⬇ ${k.d}</button>`).join(' ')||'هنوز پشتیبانی نیست'}</section>`+kpi2():'';
 const patients=selected<0?'<section class="card">هنوز بیماری به کد شما داده نشده است.</section>':`<div class="cols">${plist()}<div>${bedCard(S.beds[selected],selected)}</div></div>`;
